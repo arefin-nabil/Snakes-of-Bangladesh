@@ -1,0 +1,16 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.SnakesOfBangladesh" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@color/Theme_color</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="ThemeSplash" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="android:statusBarColor">@color/Day_BG</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+    </style>
+
+    <style name="Theme.SnakesOfBangladesh" parent="Base.Theme.SnakesOfBangladesh" />
+</resources>
