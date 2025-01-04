@@ -1,5 +1,6 @@
 package com.binarybardbd.snakesofbangladesh.homefragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.transition.AutoTransition;
 import android.transition.TransitionManager;
@@ -14,8 +15,9 @@ import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 import com.binarybardbd.snakesofbangladesh.R;
+import com.binarybardbd.snakesofbangladesh.listfragments.SearchFragmentActivity;
 
-public class FaqFragment extends Fragment {
+public class QnaFragment extends Fragment {
     AppCompatButton seemorebtn;
     CardView cardView1, cardView2, cardView3, cardView4;
     ImageView arrowImg1, arrowImg2, arrowImg3, arrowImg4;
@@ -24,7 +26,7 @@ public class FaqFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_faq, container, false);
+        View view = inflater.inflate(R.layout.fragment_qna, container, false);
 
         seemorebtn = view.findViewById(R.id.seemorebtn);
         cardView1 = view.findViewById(R.id.cardView1);
@@ -45,14 +47,15 @@ public class FaqFragment extends Fragment {
         discLayout4 = view.findViewById(R.id.discLayout4);
 
         //================= See more button ============================
-//        seemorebtn.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                Intent intent = new Intent(getActivity(), FaqListActivity.class);
-//                startActivity(intent);
-//                getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-//            }
-//        });
+        seemorebtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getActivity(), SearchFragmentActivity.class);
+                intent.putExtra("load_fragment", "QnaListFragment");
+                startActivity(intent);
+                requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+            }
+        });
         //================= See more button ============================
 
         cardView1.setOnClickListener(View -> {

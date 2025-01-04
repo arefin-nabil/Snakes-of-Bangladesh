@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/Day_BG"
-    tools:context=".homefragments.FaqFragment">
+    tools:context=".homefragments.QnaFragment">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -144,7 +144,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:padding="5dp"
-                                    android:text="সামুদ্রিক সাপ নিশ্বাস কীভাবে নেয়?"
+                                    android:text="সামুদ্রিক সাপ কীভাবে নিশ্বাস নেয়?"
                                     android:textColor="@color/black"
                                     android:textSize="18sp"
                                     android:textStyle="bold" />

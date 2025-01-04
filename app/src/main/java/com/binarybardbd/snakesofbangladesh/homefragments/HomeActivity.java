@@ -1,4 +1,4 @@
-package com.binarybardbd.snakesofbangladesh;
+package com.binarybardbd.snakesofbangladesh.homefragments;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -14,11 +14,8 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
-import com.binarybardbd.snakesofbangladesh.homefragments.ArticleFragment;
-import com.binarybardbd.snakesofbangladesh.homefragments.FaqFragment;
-import com.binarybardbd.snakesofbangladesh.homefragments.HomeFragment;
-import com.binarybardbd.snakesofbangladesh.homefragments.MenuFragment;
-import com.binarybardbd.snakesofbangladesh.homefragments.RescuerFragment;
+import com.binarybardbd.snakesofbangladesh.R;
+import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 
@@ -43,7 +40,7 @@ public class HomeActivity extends AppCompatActivity {
         //=================Home page=================
 
         menu.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeActivity.this, AllFregments.class);
+            Intent intent = new Intent(HomeActivity.this, AllFregmentsActivity.class);
             intent.putExtra("load_fragment", "MenuFragment");
             startActivity(intent);
 
@@ -76,9 +73,9 @@ public class HomeActivity extends AppCompatActivity {
                         fragmentTransaction.commit();
                     }
                 } else if (menuItem.getItemId() == R.id.faquestion) {
-                    if (!(currentFragment instanceof FaqFragment)) {
+                    if (!(currentFragment instanceof QnaFragment)) {
                         fragmentTransaction.setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left);
-                        fragmentTransaction.replace(R.id.framelayout, new FaqFragment());
+                        fragmentTransaction.replace(R.id.framelayout, new QnaFragment());
                         fragmentTransaction.commit();
                     }
                 } else if (menuItem.getItemId() == R.id.article) {

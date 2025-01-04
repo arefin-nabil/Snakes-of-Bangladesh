@@ -13,6 +13,7 @@ import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 import com.binarybardbd.snakesofbangladesh.R;
+import com.binarybardbd.snakesofbangladesh.listfragments.SearchFragmentActivity;
 import com.bumptech.glide.Glide;
 
 import java.util.HashMap;
@@ -41,14 +42,15 @@ public class ArticleFragment extends Fragment {
         coverimg2 = view.findViewById(R.id.coverimg2);
 
         //================= See more button ============================
-//        seemorebtn.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                Intent intent = new Intent(getActivity(), ArticleListActivity.class);
-//                startActivity(intent);
-//                getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-//            }
-//        });
+        seemorebtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getActivity(), SearchFragmentActivity.class);
+                intent.putExtra("load_fragment", "ArticleListFragment");
+                startActivity(intent);
+                requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+            }
+        });
         //================= See more button ============================
 
         //Hashmap data function

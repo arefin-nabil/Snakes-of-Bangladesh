@@ -6,19 +6,15 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
-import android.widget.Button;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
-import com.binarybardbd.snakesofbangladesh.AllFregments;
-import com.binarybardbd.snakesofbangladesh.HomeActivity;
+import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.SnakeListActivity;
+import com.binarybardbd.snakesofbangladesh.snakefragments.SnakeListActivity;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -48,22 +44,22 @@ public class HomeFragment extends Fragment {
             if (position >= 0 && position <= 3) {
                 snakelistactivity(position);
             } else if (position == 4) {
-                Intent intent = new Intent(getActivity(), AllFregments.class);
+                Intent intent = new Intent(getActivity(), AllFregmentsActivity.class);
                 intent.putExtra("load_fragment", "SnakebiteFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
             } else if (position == 5) {
-                Intent intent = new Intent(getActivity(), AllFregments.class);
+                Intent intent = new Intent(getActivity(), AllFregmentsActivity.class);
                 intent.putExtra("load_fragment", "HospFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
             } else if (position == 6) {
-                Intent intent = new Intent(getActivity(), AllFregments.class);
+                Intent intent = new Intent(getActivity(), AllFregmentsActivity.class);
                 intent.putExtra("load_fragment", "PosterFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
             } else if (position == 7) {
-                Intent intent = new Intent(getActivity(), AllFregments.class);
+                Intent intent = new Intent(getActivity(), AllFregmentsActivity.class);
                 intent.putExtra("load_fragment", "EmergencyFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
