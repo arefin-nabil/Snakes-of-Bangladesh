@@ -10,6 +10,7 @@ import androidx.activity.OnBackPressedDispatcher;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager2.widget.ViewPager2;
 
+import com.bdtopcoder.smartadmob.AdmobAd;
 import com.binarybardbd.snakesofbangladesh.adapter.TabLayoutAdapter;
 import com.binarybardbd.snakesofbangladesh.models.TabModel;
 import com.binarybardbd.snakesofbangladesh.snakefragments.MidVenomFragment;
@@ -38,10 +39,10 @@ public class SnakeListActivity extends AppCompatActivity {
         backbtn = findViewById(R.id.backbtn);
         tooltitel = findViewById(R.id.tooltitel);
 
-//        MyAdmob.checkAdStatus(this);
-//
-//        AdmobAd admobAd = new AdmobAd(this);
-//        admobAd.loadBanner(findViewById(R.id.bannerAd));
+        MyAdmob.checkAdStatus(this);
+
+        AdmobAd admobAd = new AdmobAd(this);
+        admobAd.loadBanner(findViewById(R.id.bannerAd));
 
         //---------- Marquee Text for ToolBar -----------
         tooltitel.setEllipsize(TextUtils.TruncateAt.MARQUEE);

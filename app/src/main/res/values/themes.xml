@@ -1,8 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.SnakesOfBangladesh" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:statusBarColor">@color/Theme_color</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#6A9D17</item>
+        <item name="android:windowLightStatusBar">false </item>
     </style>
 
     <style name="ThemeSplash" parent="Theme.Material3.DayNight.NoActionBar">

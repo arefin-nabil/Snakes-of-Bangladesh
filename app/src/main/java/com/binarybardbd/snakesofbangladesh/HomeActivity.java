@@ -1,14 +1,15 @@
 package com.binarybardbd.snakesofbangladesh;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.OnBackPressedDispatcher;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.view.GravityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
@@ -23,22 +24,32 @@ import com.google.android.material.navigation.NavigationBarView;
 
 public class HomeActivity extends AppCompatActivity {
     BottomNavigationView bottomnav;
-
     long backPressedTime;
     Toast backPressedToast;
+    ImageView menu;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_home);
 
         bottomnav = findViewById(R.id.bottomnav);
+        menu = findViewById(R.id.menu);
 
         //=================Home page=================
         if (savedInstanceState == null) {
             loadHomeFragment();
         }
         //=================Home page=================
+
+        menu.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, AllFregments.class);
+            intent.putExtra("load_fragment", "MenuFragment");
+            startActivity(intent);
+
+            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+        });
+
 
 
         //==================== Bottom Navigation =================
@@ -97,9 +108,7 @@ public class HomeActivity extends AppCompatActivity {
         onBackPressedDispatcher.addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-
                 Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.framelayout);
-
                 if (currentFragment instanceof HomeFragment) {
                     if (backPressedTime + 2000 > System.currentTimeMillis()) {
                         finish();
@@ -112,10 +121,8 @@ public class HomeActivity extends AppCompatActivity {
                 } else {
                     BottomNavigationView bottomNavigationView = findViewById(R.id.bottomnav);
                     bottomNavigationView.setSelectedItemId(R.id.home);
-
                 }
             }
-
         });
         //---------- Back Button -----------
 

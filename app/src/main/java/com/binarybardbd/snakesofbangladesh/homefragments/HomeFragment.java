@@ -15,6 +15,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
+import com.binarybardbd.snakesofbangladesh.AllFregments;
+import com.binarybardbd.snakesofbangladesh.HomeActivity;
 import com.binarybardbd.snakesofbangladesh.R;
 import com.binarybardbd.snakesofbangladesh.SnakeListActivity;
 
@@ -46,13 +48,25 @@ public class HomeFragment extends Fragment {
             if (position >= 0 && position <= 3) {
                 snakelistactivity(position);
             } else if (position == 4) {
-                //openActivity(SnakeBiteList.class);
+                Intent intent = new Intent(getActivity(), AllFregments.class);
+                intent.putExtra("load_fragment", "SnakebiteFragment");
+                startActivity(intent);
+                requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
             } else if (position == 5) {
-                //openActivity(HospitalActivity.class);
+                Intent intent = new Intent(getActivity(), AllFregments.class);
+                intent.putExtra("load_fragment", "HospFragment");
+                startActivity(intent);
+                requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
             } else if (position == 6) {
-                //openActivity(PosterActivity.class);
+                Intent intent = new Intent(getActivity(), AllFregments.class);
+                intent.putExtra("load_fragment", "PosterFragment");
+                startActivity(intent);
+                requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
             } else if (position == 7) {
-                //emergencycontactdialog();
+                Intent intent = new Intent(getActivity(), AllFregments.class);
+                intent.putExtra("load_fragment", "EmergencyFragment");
+                startActivity(intent);
+                requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
             }
         });
 
@@ -105,13 +119,7 @@ public class HomeFragment extends Fragment {
 
     //========================= hashmap data created for recyclerview ENDS here ================================
 
-
-
-
-
-
-
-    //=============== Adapter Class created for recyclerview STARTS here================================
+    //=============== Adapter Class created for gridview STARTS here================================
     private class MyAdapter extends BaseAdapter {
         @Override
         public int getCount() {
@@ -145,80 +153,17 @@ public class HomeFragment extends Fragment {
             holder.textView.setText((String) item.get("titel"));
             holder.imageView.setImageResource((int) item.get("image"));
 
-
             return convertView;
         }
-
         class ViewHolder {
             TextView textView;
             ImageView imageView;
         }
     }
-
     private void snakelistactivity(int tabPosition) {
         Intent intent = new Intent(getActivity(), SnakeListActivity.class);
         intent.putExtra("TAB_POSITION", tabPosition);
         startActivity(intent);
         requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
     }
-
-//    private void openActivity(Class<?> activityClass) {
-//        Intent intent = new Intent(getActivity(), activityClass);
-//        startActivity(intent);
-//        requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-//    }
-    //private String[] emergencyNumbers = {"999", "333", "16163", "1090", "16430"};
-
-//    private void emergencycontactdialog() {
-//        LayoutInflater inflater = getLayoutInflater();
-//        View customView = inflater.inflate(R.layout.emergencynumdialog, null);
-//
-//        LinearLayout callicon = customView.findViewById(R.id.callicon);
-//        LinearLayout callicon1 = customView.findViewById(R.id.callicon1);
-//        LinearLayout callicon2 = customView.findViewById(R.id.callicon2);
-//        LinearLayout callicon3 = customView.findViewById(R.id.callicon3);
-//        LinearLayout callicon4 = customView.findViewById(R.id.callicon4);
-//        Button closebutton = customView.findViewById(R.id.closebutton);
-//        Button seemorebtn = customView.findViewById(R.id.seemorebtn);
-//
-//        AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
-//        builder.setView(customView);
-//        AlertDialog dialog = builder.create();
-//
-//        if (dialog.getWindow() != null) {
-//            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
-//        }
-//
-//        seemorebtn.setOnClickListener(v -> {
-//            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://bangladesh.gov.bd/site/page/aaebba14-f52a-4a3d-98fd-a3f8b911d3d9"));
-//            startActivity(intent);
-//            dialog.dismiss();
-//        });
-//
-//        closebutton.setOnClickListener(v -> dialog.dismiss());
-//
-//        callicon.setOnClickListener(v -> callNumber(emergencyNumbers[0]));
-//        callicon1.setOnClickListener(v -> callNumber(emergencyNumbers[1]));
-//        callicon2.setOnClickListener(v -> callNumber(emergencyNumbers[2]));
-//        callicon3.setOnClickListener(v -> callNumber(emergencyNumbers[3]));
-//        callicon4.setOnClickListener(v -> callNumber(emergencyNumbers[4]));
-//
-//        dialog.show();
-//    }
-
-//    private void callNumber(String number) {
-//        String phoneNumber = "tel:" + number;
-//        Intent dialIntent = new Intent(Intent.ACTION_DIAL);
-//        dialIntent.setData(Uri.parse(phoneNumber));
-//
-//        if (dialIntent.resolveActivity(getActivity().getPackageManager()) != null) {
-//            startActivity(dialIntent);
-//        } else {
-//            ClipboardManager clipboard = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
-//            ClipData clip = ClipData.newPlainText("phone number", number);
-//            clipboard.setPrimaryClip(clip);
-//            Toast.makeText(getContext(), "No dialer app found. Number copied to clipboard.", Toast.LENGTH_LONG).show();
-//        }
-//    }
-
 }
