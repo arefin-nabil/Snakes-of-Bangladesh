@@ -28,6 +28,7 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
 import com.binarybardbd.snakesofbangladesh.R;
+import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
 import com.bumptech.glide.Glide;
 
 import org.json.JSONArray;
@@ -188,21 +189,22 @@ public class SeaSnakesFragment extends Fragment {
             holder.snakeengname.setText(snakeengname);
             holder.snakesciname.setText(snakesciname);
 
-//            holder.snakecardbg.setOnClickListener(v -> {
-//                Intent intent = new Intent(context, SnakeDetail.class);
-//                intent.putExtra("snakebangname", snakebangname);
-//                intent.putExtra("snakeengname", snakeengname);
-//                intent.putExtra("snakesciname", snakesciname);
-//                intent.putExtra("identity", identity);
-//                intent.putExtra("detail", detail);
-//                intent.putExtra("ending", ending);
-//                intent.putExtra("image1", image1);
-//                intent.putExtra("image2", image2);
-//                intent.putExtra("image3", image3);
-//
-//                context.startActivity(intent);
-//                getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-//            });
+            holder.snakecardbg.setOnClickListener(v -> {
+                Intent intent = new Intent(context, AllFregmentsActivity.class);
+                intent.putExtra("load_fragment", "SeaSnakesFragment");
+                intent.putExtra("snakebangname", snakebangname);
+                intent.putExtra("snakeengname", snakeengname);
+                intent.putExtra("snakesciname", snakesciname);
+                intent.putExtra("identity", identity);
+                intent.putExtra("detail", detail);
+                intent.putExtra("ending", ending);
+                intent.putExtra("image1", image1);
+                intent.putExtra("image2", image2);
+                intent.putExtra("image3", image3);
+
+                context.startActivity(intent);
+                getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+            });
 
 
             //item er animation control

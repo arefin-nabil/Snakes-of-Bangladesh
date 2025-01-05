@@ -23,12 +23,4 @@
         android:title="নিবন্ধ"
         />
 
-    <item
-        android:id="@+id/menu"
-        android:icon="@drawable/menu"
-        android:title="মেনু"
-        />
-
-
-
 </menu>

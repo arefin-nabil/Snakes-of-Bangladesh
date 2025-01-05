@@ -16,6 +16,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.binarybardbd.snakesofbangladesh.R;
 import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
+import com.binarybardbd.snakesofbangladesh.listfragments.SearchFragmentActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 
@@ -23,7 +24,7 @@ public class HomeActivity extends AppCompatActivity {
     BottomNavigationView bottomnav;
     long backPressedTime;
     Toast backPressedToast;
-    ImageView menu;
+    ImageView menu, aboutapp;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +33,7 @@ public class HomeActivity extends AppCompatActivity {
 
         bottomnav = findViewById(R.id.bottomnav);
         menu = findViewById(R.id.menu);
+        aboutapp = findViewById(R.id.aboutapp);
 
         //=================Home page=================
         if (savedInstanceState == null) {
@@ -40,11 +42,17 @@ public class HomeActivity extends AppCompatActivity {
         //=================Home page=================
 
         menu.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeActivity.this, AllFregmentsActivity.class);
+            Intent intent = new Intent(HomeActivity.this, SearchFragmentActivity.class);
             intent.putExtra("load_fragment", "MenuFragment");
             startActivity(intent);
-
             overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+        });
+
+        aboutapp.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, SearchFragmentActivity.class);
+            intent.putExtra("load_fragment", "AboutAppFragment");
+            startActivity(intent);
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         });
 
 
@@ -59,36 +67,26 @@ public class HomeActivity extends AppCompatActivity {
 
                 // Begin a transaction only if we're not already on the target fragment
                 FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+                fragmentTransaction.setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left);
 
                 if (menuItem.getItemId() == R.id.home) {
                     if (!(currentFragment instanceof HomeFragment)) {
-                        fragmentTransaction.setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left);
                         fragmentTransaction.replace(R.id.framelayout, new HomeFragment());
                         fragmentTransaction.commit();
                     }
                 } else if (menuItem.getItemId() == R.id.rescuerlist) {
                     if (!(currentFragment instanceof RescuerFragment)) {
-                        fragmentTransaction.setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left);
                         fragmentTransaction.replace(R.id.framelayout, new RescuerFragment());
                         fragmentTransaction.commit();
                     }
                 } else if (menuItem.getItemId() == R.id.faquestion) {
                     if (!(currentFragment instanceof QnaFragment)) {
-                        fragmentTransaction.setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left);
                         fragmentTransaction.replace(R.id.framelayout, new QnaFragment());
                         fragmentTransaction.commit();
                     }
                 } else if (menuItem.getItemId() == R.id.article) {
                     if (!(currentFragment instanceof ArticleFragment)) {
-                        fragmentTransaction.setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left);
                         fragmentTransaction.replace(R.id.framelayout, new ArticleFragment());
-                        fragmentTransaction.commit();
-
-                    }
-                } else if (menuItem.getItemId() == R.id.menu) {
-                    if (!(currentFragment instanceof MenuFragment)) {
-                        fragmentTransaction.setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left);
-                        fragmentTransaction.replace(R.id.framelayout, new MenuFragment());
                         fragmentTransaction.commit();
 
                     }

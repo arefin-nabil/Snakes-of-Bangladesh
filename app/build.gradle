@@ -56,4 +56,7 @@ dependencies {
     implementation 'com.github.AtikulSoftware:SmartAdmob:6.0'
     implementation 'com.google.android.gms:play-services-ads:23.2.0'
 
+    //Photo View
+    implementation 'com.github.chrisbanes:PhotoView:2.3.0'
+
 }

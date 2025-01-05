@@ -13,6 +13,7 @@ import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 import com.binarybardbd.snakesofbangladesh.R;
+import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
 import com.binarybardbd.snakesofbangladesh.listfragments.SearchFragmentActivity;
 import com.bumptech.glide.Glide;
 
@@ -74,21 +75,22 @@ public class ArticleFragment extends Fragment {
                 .placeholder(R.drawable.loadingimg)
                 .into(coverimg1);
 
-//        cardView1.setOnClickListener(v -> {
-//
-//            Intent intent = new Intent(getContext(), ArticleDetailActivity.class);
-//            intent.putExtra("coverimg", coverimg11);
-//            intent.putExtra("title", title11);
-//            intent.putExtra("author", author11);
-//            intent.putExtra("authorimg", authorimg11);
-//            intent.putExtra("authordesc", authordesc11);
-//            intent.putExtra("text1", text11);
-//            intent.putExtra("text2", text21);
-//            intent.putExtra("facebook", facebook11);
-//            startActivity(intent);
-//
-//            getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-//        });
+        cardView1.setOnClickListener(v -> {
+
+            Intent intent = new Intent(getContext(), AllFregmentsActivity.class);
+            intent.putExtra("load_fragment", "ArticleFragment");
+            intent.putExtra("coverimg", coverimg11);
+            intent.putExtra("title", title11);
+            intent.putExtra("author", author11);
+            intent.putExtra("authorimg", authorimg11);
+            intent.putExtra("authordesc", authordesc11);
+            intent.putExtra("text1", text11);
+            intent.putExtra("text2", text21);
+            intent.putExtra("facebook", facebook11);
+            startActivity(intent);
+
+            getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+        });
 
 
 
@@ -112,21 +114,22 @@ public class ArticleFragment extends Fragment {
 
 
 
-//        cardView2.setOnClickListener(v -> {
-//
-//            Intent intent = new Intent(getContext(), ArticleDetailActivity.class);
-//            intent.putExtra("coverimg", coverimg);
-//            intent.putExtra("title", title);
-//            intent.putExtra("author", author);
-//            intent.putExtra("authorimg", authorimg);
-//            intent.putExtra("authordesc", authordesc);
-//            intent.putExtra("text1", text1);
-//            intent.putExtra("text2", text2);
-//            intent.putExtra("facebook", facebook);
-//            startActivity(intent);
-//
-//            getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-//        });
+        cardView2.setOnClickListener(v -> {
+
+            Intent intent = new Intent(getContext(), AllFregmentsActivity.class);
+            intent.putExtra("load_fragment", "ArticleFragment");
+            intent.putExtra("coverimg", coverimg);
+            intent.putExtra("title", title);
+            intent.putExtra("author", author);
+            intent.putExtra("authorimg", authorimg);
+            intent.putExtra("authordesc", authordesc);
+            intent.putExtra("text1", text1);
+            intent.putExtra("text2", text2);
+            intent.putExtra("facebook", facebook);
+            startActivity(intent);
+
+            getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+        });
 
         return view;
     }
