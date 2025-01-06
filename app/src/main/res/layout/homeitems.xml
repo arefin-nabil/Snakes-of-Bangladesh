@@ -19,6 +19,7 @@
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:gravity="center"
+            android:background="@color/Day_BG"
             >
 
             <!-- ImageView with aspect ratio to keep it responsive -->

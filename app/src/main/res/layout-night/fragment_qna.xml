@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/Night_BG"
+    tools:context=".homefragments.QnaFragment">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardView1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_5sdp"
+                    android:layout_margin="@dimen/_8sdp"
+                    app:cardCornerRadius="@dimen/_10sdp"
+                    app:cardElevation="@dimen/_5sdp"
+
+                    >
+                    <LinearLayout
+                        android:id="@+id/motherLayout1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/_8sdp"
+                        android:orientation="vertical"
+                        android:background="@color/Night_card_BG"
+                        >
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            >
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginStart="5dp"
+                                android:layout_marginEnd="5dp"
+                                android:layout_toStartOf="@id/arrowImg1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:padding="5dp"
+                                    android:text="জলাতঙ্ক রোগ কীভাবে সংক্রামিত হয়?"
+                                    android:textColor="@color/white"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold" />
+
+                            </LinearLayout>
+
+                            <ImageView
+                                android:id="@+id/arrowImg1"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/downarrow" />
+
+                        </RelativeLayout>
+
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:id="@+id/discLayout1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            >
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="জলাতঙ্ক ভাইরাস স্তন্যপায়ী প্রাণীর স্নায়ুতন্ত্রে ছড়িয়ে পড়ে। \nজলাতঙ্ক জীবাণু আক্রান্ত প্রাণীর লালাতে থাকে। জলাতঙ্ক আক্রান্ত প্রাণীর কামড় বা আঁচড়ের ফলে প্রাথমিকভাবে এই রোগ ছড়ায়। আক্রান্ত স্থানের চামড়ায় নখের আঁচড়ে ক্ষত থেকে এ রোগ ছড়াতে পারে।"
+                                android:layout_marginTop="5dp"
+                                android:textColor="@color/white"
+                                android:textAlignment="viewStart"
+                                android:padding="5dp"
+                                android:textSize="@dimen/_14ssp"
+                                />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="উত্তর - মো: খোরশেদ আলম"
+                                android:layout_marginTop="5dp"
+                                android:gravity="center"
+                                android:textColor="@color/white"
+                                android:padding="5dp"
+                                android:textSize="@dimen/_13ssp"
+                                />
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardView2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_5sdp"
+                    android:layout_margin="@dimen/_8sdp"
+                    app:cardCornerRadius="@dimen/_10sdp"
+                    app:cardElevation="@dimen/_5sdp"
+
+                    >
+                    <LinearLayout
+                        android:id="@+id/motherLayout2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/_8sdp"
+                        android:orientation="vertical"
+                        android:background="@color/Night_card_BG"
+                        >
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            >
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginStart="5dp"
+                                android:layout_marginEnd="5dp"
+                                android:layout_toStartOf="@id/arrowImg2"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:padding="5dp"
+                                    android:text="সামুদ্রিক সাপ কীভাবে নিশ্বাস নেয়?"
+                                    android:textColor="@color/white"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold" />
+
+                            </LinearLayout>
+
+                            <ImageView
+                                android:id="@+id/arrowImg2"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/downarrow" />
+
+                        </RelativeLayout>
+
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:id="@+id/discLayout2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            >
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="বেশিরভাগ সামুদ্রিক সাপ প্রতি 30 মিনিট পর পর শ্বাস নেওয়ার জন্য উপরে উঠে আসে, কিছু সামুদ্রিক সাপ আট ঘন্টা পর্যন্ত পানির নিচে থাকতে পারে। কারণ এই সাপগুলি তাদের ত্বকের মাধ্যমে তাদের প্রয়োজনীয় অক্সিজেনের 33% পর্যন্ত শোষণ করতে পারে। একই পদ্ধতিতে তাদের কার্বন ডাই অক্সাইডের 90% ত্যাগ করতে পারে।"
+                                android:layout_marginTop="5dp"
+                                android:textColor="@color/white"
+                                android:textAlignment="viewStart"
+                                android:padding="5dp"
+                                android:textSize="@dimen/_14ssp"
+                                />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="উত্তর - নাবিদ আল জুবায়ের"
+                                android:layout_marginTop="5dp"
+                                android:gravity="center"
+                                android:textColor="@color/white"
+                                android:padding="5dp"
+                                android:textSize="@dimen/_13ssp"
+                                />
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardView3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_5sdp"
+                    android:layout_margin="@dimen/_8sdp"
+                    app:cardCornerRadius="@dimen/_10sdp"
+                    app:cardElevation="@dimen/_5sdp"
+
+                    >
+                    <LinearLayout
+                        android:id="@+id/motherLayout3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/_8sdp"
+                        android:orientation="vertical"
+                        android:background="@color/Night_card_BG"
+                        >
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            >
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginStart="5dp"
+                                android:layout_marginEnd="5dp"
+                                android:layout_toStartOf="@id/arrowImg3"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:padding="5dp"
+                                    android:text="সাপের জিহ্বা কেন দ্বিখন্ডিত থাকে?"
+                                    android:textColor="@color/white"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold" />
+
+                            </LinearLayout>
+
+                            <ImageView
+                                android:id="@+id/arrowImg3"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/downarrow" />
+
+                        </RelativeLayout>
+
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:id="@+id/discLayout3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            >
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="সাপ তার জিহ্বার অগ্রভাগ দিয়ে শিকারের গন্ধ অনুসন্ধান করে। দ্বিখন্ডিত জিহ্বার মাধ্যমে সাপ নির্ধারণ করতে পারে শিকারের গন্ধ কোন দিক থেকে আসছে। এবং সাপ সেই দিকে যেতে পারে সহজে। দ্বিখন্ডিত হওয়া অখন্ডিত জিহ্বার থেকে অনেক দ্রুতই সাপ নির্ধারণ করে ফেলে কোন পথে গেলে শিকারের কাছে পৌছে যেতে পারবে দ্রুত।"
+                                android:layout_marginTop="5dp"
+                                android:textColor="@color/white"
+                                android:textAlignment="viewStart"
+                                android:padding="5dp"
+                                android:textSize="@dimen/_14ssp"
+                                />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="উত্তর - শৌমিক আহমেদ"
+                                android:layout_marginTop="5dp"
+                                android:gravity="center"
+                                android:textColor="@color/white"
+                                android:padding="5dp"
+                                android:textSize="@dimen/_13ssp"
+                                />
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardView4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_5sdp"
+                    android:layout_margin="@dimen/_8sdp"
+                    app:cardCornerRadius="@dimen/_10sdp"
+                    app:cardElevation="@dimen/_5sdp"
+
+                    >
+                    <LinearLayout
+                        android:id="@+id/motherLayout4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/_8sdp"
+                        android:orientation="vertical"
+                        android:background="@color/Night_card_BG"
+                        >
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            >
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginStart="5dp"
+                                android:layout_marginEnd="5dp"
+                                android:layout_toStartOf="@id/arrowImg4"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:padding="5dp"
+                                    android:text="কোনো সাপকে কি পোষ মানানো সম্ভব?"
+                                    android:textColor="@color/white"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold" />
+
+                            </LinearLayout>
+
+                            <ImageView
+                                android:id="@+id/arrowImg4"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/downarrow" />
+
+                        </RelativeLayout>
+
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:id="@+id/discLayout4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            >
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="বিষধর বা নির্বিষ কোনো সাপকেই পোষ মানানো সম্ভব না৷ সাপের ব্রেইন পোষ মানার মতো উন্নত না। শুধুমাত্র স্বাভাবিক প্রবৃত্তি যেমন শিকার করা, বাসা চেনা, আত্মরক্ষা করা, খাবার খাওয়া, বংশবিস্তার করা... এগুলো মনে রাখার বা বোঝার ক্ষমতা আছে।"
+                                android:layout_marginTop="5dp"
+                                android:textColor="@color/white"
+                                android:textAlignment="viewStart"
+                                android:padding="5dp"
+                                android:textSize="@dimen/_14ssp"
+                                />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="উত্তর - নাহিদ আল জুবায়ের"
+                                android:layout_marginTop="5dp"
+                                android:gravity="center"
+                                android:textColor="@color/white"
+                                android:padding="5dp"
+                                android:textSize="@dimen/_13ssp"
+                                />
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginRight="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_20sdp"
+                android:elevation="@dimen/_5sdp"
+                app:cardCornerRadius="@dimen/_15sdp"
+                app:cardElevation="@dimen/_5sdp"
+                android:layout_below="@+id/listView"
+                >
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/seemorebtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:background="@color/Theme_color"
+                    android:padding="@dimen/_10sdp"
+                    android:text="আরো প্রশ্নোত্তর দেখুন..."
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_18ssp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    />
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

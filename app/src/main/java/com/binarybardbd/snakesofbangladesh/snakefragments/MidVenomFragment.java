@@ -132,14 +132,11 @@ public class MidVenomFragment extends Fragment {
     //=============== Adapter Class created for recyclerview STARTS here================================
     private class myAdapter extends RecyclerView.Adapter<myAdapter.myViewholder>{
         private Context context;
-
         private ArrayList<HashMap<String, String>> arrayList;
-
         public myAdapter(Context context, ArrayList<HashMap<String, String>> arrayList) {
             this.context = context;
             this.arrayList = arrayList;
         }
-
 
         private class myViewholder extends RecyclerView.ViewHolder{
             //item view er variable nibo eikhane

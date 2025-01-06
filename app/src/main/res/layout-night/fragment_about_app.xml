@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="center"
+    android:background="@color/Night_BG"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".allfragments.AboutAppFragment">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:justificationMode="inter_word"
+                android:lineSpacingExtra="4dp"
+                android:padding="16dp"
+                android:text="@string/app_name"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_16ssp"
+                android:textStyle="bold"
+                tools:ignore="HardcodedText" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@color/Day_BG" />
+
+            <TextView
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:justificationMode="inter_word"
+                android:lineSpacingExtra="1dp"
+                android:padding="16dp"
+                android:text="বিপুল পরিমাণ জীববৈচিত্রে ভরপুর আমাদের এই বাংলাদেশ।\nএত প্রাণবৈচিত্র থাকা সত্ত্বেও আমাদের দেশে সেই তুলনায় প্রাকৃতিক বনভূমি খুবই কম। যার দরুন প্রায়শই মানুষের সাথে সাক্ষাৎ হয় নানা বন্যপ্রাণীর। সেই সাক্ষাৎ অনেক সময় রূপ নেয় সংঘর্ষে। নির্বিচারে হত্যা করা হয় বন্যপ্রাণী। আবার অসংখ্য-অগণিত মানুষ ও মারা যান বন্যপ্রাণীর আক্রমণের শিকার হয়ে।\nএই মানুষ মৃত্যুর তালিকা হিসাব করতে গেলে সবচেয়ে বেশি যে সংখ্যাটি পাওয়া যায় তা হচ্ছে, সাপের কামড়ে মানুষের মৃত্যু। বিভিন্ন সরকারি সংস্থার জরিপ মতে, বাংলাদেশের প্রতিবছর প্রায় ৪ লাখের বেশি মানুষ সর্প দংশনের শিকার হন এবং ৭৫০০ জনের বেশি মানুষ মারা যান।\nএত বিশাল সংখ্যক মানুষ সর্প দংশনের শিকার হওয়ার প্রধান কারণ হচ্ছে সাপ সম্পর্কে অজ্ঞতা এবং সাপ দেখলেই অতি উৎসাহী হয়ে মারতে যাওয়ার প্রবণতা।\nঅধিকন্ত সর্প দংশনের শিকার হলে যথাযথ চিকিৎসা সেবা নেওয়াই কাম্য, কিন্তু অজ্ঞতার ফলে সঠিক সময়ে হাসপাতালে না গিয়ে ওঝা বা বেদের কাছে কালক্ষেপণ করার ফলে রোগীর মৃত্যু ঝুঁকি আরো বেড়ে যায়।"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:justificationMode="inter_word"
+                android:lineSpacingExtra="1dp"
+                android:padding="16dp"
+                android:text="যেহেতু বাংলাদেশের অধিকাংশ সাপই নির্বিষ কিংবা মৃদু বিষধর, প্রাণঘাতী বিষধর সাপের সংখ্যা হাতে গোনা গুটিকয়েক। কিন্তু দেখা যায় সঠিক জ্ঞান এবং ধারণা না থাকার কারণে নির্বিষ সাপের কামড়েও অনেকে হার্ট এটাক করে কিংবা অতিরিক্ত ভয়ের কারণে খুবই বাজে পরিস্থিতির সম্মুখীন হন।\n\nএই ভয়াবহ পরিস্থিতি মোকাবেলায় সঠিক তথ্য ও সচেতনতা অত্যন্ত জরুরী। এই অ্যাপটির মূল উদ্দেশ্য হলো সাপ সম্পর্কে মানুষকে সঠিক ধারণা প্রদান, বাংলাদেশে প্রাপ্ত সকল প্রকার সাপের সাথে পরিচয় করানো, সাপে কামড় প্রতিরোধে করণীয়, সাপে কামড় দিলে প্রাথমিকভাবে করণীয়, এন্টিভেনম মজুদকৃত হাসপাতালের তালিকা প্রদান এবং বন্যপ্রাণী উদ্ধারে ও সংরক্ষণে যে সকল স্বেচ্ছাসেবী সংগঠন এবং মানুষ কাজ করছেন তাদের সাথে সাধারণ মানুষদের যোগাযোগ ও সমন্বয় ঘটানো।"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:justificationMode="inter_word"
+                android:lineSpacingExtra="1dp"
+                android:padding="16dp"
+                android:text="বাংলাদেশের বিভিন্ন সেবামূলক সংগঠন মানুষকে সাপ সম্পর্কে সচেতন করতে প্রতিনিয়ত কাজ করে যাচ্ছেন। কিন্তু বাংলাদেশের প্রেক্ষাপটে এখনো তা যথেষ্ট নয়। তাদের এই মহৎ প্রচেষ্টাকে উৎসাহিত করতেই আমাদের এই ছোট্ট প্রয়াস।\n\nঅ্যাপটিতে বাংলাদেশে প্রাপ্ত সকল সাপের ছবিসহ পরিচিতি, হাসপাতাল ও রেসকিউয়ার তালিকা, সর্প দংশনে করণীয় এবং এর পাশাপাশি নানা বিজ্ঞজনের লেখা গুরুত্বপূর্ণ আর্টিকেল সংযোজন করা হয়েছে। এছাড়া মানব মনে আসা নানা প্রশ্নের উত্তর নিয়ে জিজ্ঞাসা নামেও একটি সেকশন রয়েছে।"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:justificationMode="inter_word"
+                android:lineSpacingExtra="4dp"
+                android:padding="16dp"
+                android:text="তথ্য ও ছবি সংগ্রহ:"
+                android:textColor="@color/white"
+                android:textIsSelectable="true"
+                android:textSize="@dimen/_16ssp"
+                android:textStyle="bold"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:justificationMode="inter_word"
+                android:lineSpacingExtra="1dp"
+                android:padding="16dp"
+                android:text="অ্যাপটিতে ব্যবহৃত অধিকাংশ তথ্যই দেশ-বিদেশের স্বনামধন্য বন্যপ্রাণী বিশেষজ্ঞ ও শিক্ষানবিশদের সহযোগিতায় সংযোজন করা হয়েছে।\nপ্রতিটি তথ্য ও ছবির ক্ষেত্রে এর লেখক ও স্বত্বাধিকারী নাম সংযোজন করার চেষ্টা করা হয়েছে।\nযেসব ছবির স্বত্বাধিকারীর নাম সংযুক্ত করা সম্ভব হয়নি, সেগুলি ফেসবুক থেকে সংগ্রহ করা।"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/credittext"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:justificationMode="inter_word"
+                android:lineSpacingExtra="1dp"
+                android:padding="16dp"
+                android:paddingTop="16dp"
+                android:text=""
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                tools:ignore="HardcodedText" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@color/Day_BG" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:justificationMode="inter_word"
+                android:lineSpacingExtra="1dp"
+                android:padding="16dp"
+                android:text="সকলের সহযোগিতায় অ্যাপটি যথাসম্ভব নির্ভুল রাখতে চেষ্টা করা হয়েছে। তবে অজ্ঞাতসারে কিছু ভুল থেকে যেতে পারে। আপনাদের মূল্যবান মতামত আমাদের ভুল সংশোধনের সুযোগ করে দেবে বলে আমরা আশা করি।"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:justificationMode="inter_word"
+                android:lineSpacingExtra="4dp"
+                android:padding="16dp"
+                android:paddingTop="16dp"
+                android:text="আপনার মতামত জানান আমাদের ই-মেইলে"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_14ssp"
+                android:textStyle="bold"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/contact_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:autoLink="email"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingBottom="16dp"
+                android:text="info@binarybardbd.com\n"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_16ssp"
+                android:textStyle="bold|italic" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

@@ -59,8 +59,6 @@ public class SnakeListActivity extends AppCompatActivity {
 
         viewpager.setCurrentItem(tabPosition);
 
-
-
         //---------- Back Button -----------
         OnBackPressedDispatcher onBackPressedDispatcher = getOnBackPressedDispatcher();
         onBackPressedDispatcher.addCallback(this, new OnBackPressedCallback(true) {
@@ -72,7 +70,6 @@ public class SnakeListActivity extends AppCompatActivity {
         });
         //---------- Back Button -----------
     }
-
 
     public void loadtablayout(){
 
@@ -92,12 +89,10 @@ public class SnakeListActivity extends AppCompatActivity {
             public void onTabSelected(TabLayout.Tab tab) {
                 viewpager.setCurrentItem(tab.getPosition());
             }
-
             @Override
             public void onTabUnselected(TabLayout.Tab tab) {}
             @Override
             public void onTabReselected(TabLayout.Tab tab) {}
-
 
         });
 
@@ -110,7 +105,6 @@ public class SnakeListActivity extends AppCompatActivity {
 
         TabLayoutAdapter adapter = new TabLayoutAdapter(this, tabs);
         viewpager.setAdapter(adapter);
-
     }
 
 

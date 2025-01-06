@@ -5,7 +5,9 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".snakefragments.SnakeListActivity">
+    tools:context=".snakefragments.SnakeListActivity"
+    android:background="@color/Day_BG"
+    >
 
     <LinearLayout
         android:id="@+id/titellinear"
@@ -49,10 +51,10 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/titellinear"
         app:tabGravity="center"
-        app:tabIndicatorColor="@color/Theme_color"
+        app:tabIndicatorColor="#6BB503"
         app:tabIndicatorHeight="4dp"
         app:tabMode="scrollable"
-        app:tabSelectedTextColor="@color/Theme_color"
+        app:tabSelectedTextColor="#6BB503"
         app:tabTextColor="@color/black"
         />
 
