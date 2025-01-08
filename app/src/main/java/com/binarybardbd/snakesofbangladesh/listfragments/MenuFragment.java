@@ -7,7 +7,10 @@ import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AlertDialog;
+<<<<<<< HEAD
 import androidx.appcompat.widget.AppCompatButton;
+=======
+>>>>>>> 8951e4c15714e551f1f1c9e7140b96dcb1b58c62
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
@@ -116,7 +119,11 @@ public class MenuFragment extends Fragment {
         LayoutInflater inflater = getLayoutInflater();
         android.view.View customView = inflater.inflate(R.layout.contactusdialog, null);
 
+<<<<<<< HEAD
         AppCompatButton emailbutton = customView.findViewById(R.id.emailbutton);
+=======
+        Button emailbutton = customView.findViewById(R.id.emailbutton);
+>>>>>>> 8951e4c15714e551f1f1c9e7140b96dcb1b58c62
 
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         builder.setView(customView);
