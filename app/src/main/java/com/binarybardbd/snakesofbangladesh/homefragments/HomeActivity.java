@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
@@ -25,6 +26,7 @@ public class HomeActivity extends AppCompatActivity {
     long backPressedTime;
     Toast backPressedToast;
     ImageView menu, aboutapp;
+    TextView tooltitel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +36,13 @@ public class HomeActivity extends AppCompatActivity {
         bottomnav = findViewById(R.id.bottomnav);
         menu = findViewById(R.id.menu);
         aboutapp = findViewById(R.id.aboutapp);
+        tooltitel = findViewById(R.id.tooltitel);
+
+        tooltitel.setOnClickListener(V->{
+            loadHomeFragment();
+            bottomnav.setSelectedItemId(R.id.home);
+            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+        });
 
         //=================Home page=================
         if (savedInstanceState == null) {

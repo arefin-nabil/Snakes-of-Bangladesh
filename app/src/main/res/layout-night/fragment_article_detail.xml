@@ -57,8 +57,8 @@
 
                     <ImageView
                         android:id="@+id/authorimage"
-                        android:layout_width="100dp"
-                        android:layout_height="100dp"
+                        android:layout_width="@dimen/_80sdp"
+                        android:layout_height="@dimen/_80sdp"
                         android:src="@drawable/loadingimg"
                         android:layout_gravity="center"
                         />
@@ -74,7 +74,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="মাহাদী হিমু"
-                            android:textSize="@dimen/_15sdp"
+                            android:textSize="@dimen/_14sdp"
                             android:gravity="center"
                             android:textStyle="bold"
                             android:textColor="@color/white"
@@ -112,7 +112,7 @@
                             android:background="@color/Theme_color"
                             android:text="ফেসবুক"
                             android:textColor="@color/black"
-                            android:textSize="18sp"
+                            android:textSize="@dimen/_14ssp"
                             android:clickable="true"
                             android:focusable="true"
                             android:foreground="?attr/selectableItemBackground"
@@ -135,7 +135,7 @@
                     android:textColor="@color/white"
                     android:textAlignment="viewStart"
                     android:padding="5dp"
-                    android:textSize="@dimen/_14ssp"
+                    android:textSize="@dimen/_12ssp"
                     android:justificationMode="inter_word"
                     tools:ignore="NewApi"
                     />
@@ -155,7 +155,7 @@
                     android:textColor="@color/white"
                     android:textAlignment="viewStart"
                     android:padding="5dp"
-                    android:textSize="@dimen/_14ssp"
+                    android:textSize="@dimen/_12ssp"
                     android:justificationMode="inter_word"
                     tools:ignore="NewApi"
                     />

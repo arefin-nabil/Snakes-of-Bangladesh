@@ -74,14 +74,13 @@ public class QnaListFragment extends Fragment {
             }
         });
 
-
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.setAdapter(new QnaListFragment.myAdapter(getContext(), arrayList));
 
         loadinglottie.setVisibility(View.VISIBLE);
         searchview.setVisibility(View.GONE);
 
-        String url = "https://arefinnabil.site/faq.json";
+        String url = "https://files.binarybardbd.com/Snakesbd/json/faq.json";
 
         JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
@@ -99,13 +98,9 @@ public class QnaListFragment extends Fragment {
 
                                 Log.d("Sresponse", jsnarray.toString());
 
-
-
                                 String question = jsnarray.getString("question");
                                 String answer = jsnarray.getString("answer");
                                 String author = jsnarray.getString("author");
-
-
 
                                 hashMap=new HashMap<>();
                                 hashMap.put("question",question);
@@ -117,9 +112,7 @@ public class QnaListFragment extends Fragment {
                                 recyclerView.setAdapter(adapter);
                                 recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-
                             }
-
 
                         } catch (JSONException e) {
                             throw new RuntimeException(e);
@@ -154,7 +147,6 @@ public class QnaListFragment extends Fragment {
             this.originalList = new ArrayList<>(arrayList); // Store the original list
             this.filteredList = new ArrayList<>(arrayList); // Copy the data for filtering
         }
-
         private SparseBooleanArray expandedPositions = new SparseBooleanArray();
         private int expandedPosition = RecyclerView.NO_POSITION;
         public class myViewholder extends RecyclerView.ViewHolder {
@@ -165,7 +157,6 @@ public class QnaListFragment extends Fragment {
 
             public myViewholder(@NonNull View itemView) {
                 super(itemView);
-
                 motherLayout = itemView.findViewById(R.id.motherLayout);
                 itemClicked = itemView.findViewById(R.id.itemClicked);
                 arrowImg = itemView.findViewById(R.id.arrowImg);
@@ -173,7 +164,6 @@ public class QnaListFragment extends Fragment {
                 question = itemView.findViewById(R.id.question);
                 answer = itemView.findViewById(R.id.answer);
                 author = itemView.findViewById(R.id.author);
-
             }
         }
 
@@ -208,9 +198,9 @@ public class QnaListFragment extends Fragment {
             holder.discLayout.setVisibility(isExpanded ? View.VISIBLE : View.GONE);
 
             if (isDarkMode) {
-                holder.motherLayout.setBackgroundColor(isExpanded ? Color.parseColor("#724CAF50") : Color.parseColor("#33000000"));
+                holder.motherLayout.setBackgroundColor(isExpanded ? Color.parseColor("#95166A16") : Color.parseColor("#33000000"));
             }else {
-                holder.motherLayout.setBackgroundColor(isExpanded ? Color.parseColor("#724CAF50") : Color.parseColor("#FFFFF0"));
+                holder.motherLayout.setBackgroundColor(isExpanded ? Color.parseColor("#D8C2FFC5") : Color.parseColor("#FFFFF0"));
             }
 
 

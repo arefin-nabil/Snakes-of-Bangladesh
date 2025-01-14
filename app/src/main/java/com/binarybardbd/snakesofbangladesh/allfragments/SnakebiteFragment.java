@@ -53,12 +53,37 @@ public class SnakebiteFragment extends Fragment {
     //========================= hashmap data created for recyclerview Starts Here ================================
     private void hashMapdata() {
         hashMap = new HashMap<>();
-        hashMap.put("title", "বিষের ধরন");
-        hashMap.put("detail", "সাপের বিষ ভেনম (Venom) নামে পরিচিত। এটি স্বচ্ছ, আঠালো, চটচটে হালকা হলুদ বা খড় রংয়ের প্রোটিনধর্মী তরল পদার্থ। বিষক্রিয়ার উপর ভিত্তি করে সাপের বিষ প্রধানত দুই ধরনের-\n" +
-                "১. নিউরোটক্সিন। যেমনঃ- গোখরা, কেউটে, কালাচ প্রজাতির সাপের বিষ\n" +
-                "২. হিমোটক্সিন। যেমনঃ- চন্দ্রবোড়া, গ্রীন পিট ভাইপার প্রজাতির সাপের বিষ। তাছাড়াও সাপের বিষে সাইটোটক্সিন ও মায়োটক্সিন ধরনের বিষও পাওয়া যায়।\n");
-        hashMap.put("resource", "রিসোর্স - সর্প দংশনে সচেতনতা অ্যাপ");
-        hashMap.put("image", "https://www.rainforesttrust.org/app/uploads/2024/07/Black-Mamba-by-reptiles4all-2shutterstock_190881020-400x257.jpg");
+        hashMap.put("title", "সাপে কাটার পর যা করনীয়");
+        hashMap.put("detail", "১. রোগীকে ভয়মুক্ত রাখতে হবে বা আতংকিত হওয়া যাবেনা, কারণ এতে হার্ট অ্যাটাক হওয়ার সম্ভাবনা আছে।\n" +
+                "২. রোগীকে শান্ত করে বসাতে হবে এবং দংশিত স্থান যেন বেশি নড়াচড়া না করে তার দিকে লক্ষ রাখতে হবে, হাতে পায়ে কোথাও গিঁট বা বাঁধন দেওয়া যাবেনা\n" +
+                "৩. যত দ্রুত সম্ভব হাতে বা পায়ে লাগানো চুড়ি, ঘড়ি, আংটি, নূপুর, তাবিজ ইত্যাদি খুলে ফেলতে হবে।\n" +
+                "৪. রোগীকে আক্রান্ত স্থানের বিপরীত পাশ করে শোয়াতে হবে যাতে আক্রান্ত স্থানে চাপ না পড়ে ।\n" +
+                "৫. অতি দ্রুত রোগীকে হাসপাতালে নিয়ে যেতে হবে এবং হাসপাতালে পৌছানো অব্দি রোগীকে ঘুমাতে দেওয়া যাবেনা, কোনো কিছু খাওয়ানো যাবেনা।\n" +
+                "৬. রোগীর নিশ্বাস বন্ধ হয়ে এলে কৃত্রিম শ্বাস দেয়ার চেষ্টা করতে হবে।\n");
+        hashMap.put("resource", "Wildlife and Snake Rescue Team in Bangladesh");
+        arrayList.add(hashMap);
+
+        hashMap = new HashMap<>();
+        hashMap.put("title", "সাপে কাটার পর যা করবেন না");
+        hashMap.put("detail","১. সর্পদংশনের পর সাপ মারা ও ধরার পিছনে অযথা সময় নষ্ট করা যাবে না। চিকিৎসার জন্য সাপ চেনার প্রয়োজন নেই।\n" +
+                "২. দংশিত স্থানে কোনোরূপ আঁট বাধ দেয়া যাবে না ।\n" +
+                "৩. রোগীর দংশিত স্থানে চুন লাগানো যাবে না বা ক্ষতস্থানে সুই কিংবা কোন ব্লেড দিয়ে কেটে রক্ত বের করা যাবে না।\n" +
+                "৪. রোগীকে কোনো কিছু খেতে দেয়া যাবে না, যেমন: কাঁচা ডিম, কফি, গোবর, তেঁতুল, বিভিন্ন টক জাতীয় খাবার খাওয়ানো যাবে না। \n" +
+                "৫. ওঝার কাছে নিয়ে সময় নষ্ট করা যাবে না। এতে রোগীর মৃত্যুঝুঁকি বাড়বে।\n");
+        hashMap.put("resource", "Wildlife and Snake Rescue Team in Bangladesh");
+        arrayList.add(hashMap);
+
+        hashMap = new HashMap<>();
+        hashMap.put("title","সর্পদংশন এড়িয়ে চলার কৌশল");
+        hashMap.put("detail","১. ঘর-বাড়ির চারপাশ সর্বদা পরিষ্কার-পরিচ্ছন্ন রাখতে হবে, জঙ্গলময় পরিবেশ তৈরি হওয়ার আগেই ছাটাই করে ফেলতে হবে।\n" +
+                "২. ঘর ইঁদুর মুক্ত রাখতে হবে। মূলত ইঁদুর খেতে সাপ লোকালয়ে চলে আসে।\n" +
+                "৩. বাড়িতে ইঁদুরের গর্ত বা বিল্ডিংয়ে ফাটলের দেখা মিললে তা ভরাট করে দিতে হবে।\n" +
+                "৪. যেখানে সেখানে ইট, কাঠ, লাকড়ির স্তূপ বেশিদিন রাখা যাবে না।\n" +
+                "৫. খালি পায়ে চলাচল এড়াতে হবে। কৃষিকাজ করার সময় গামবুট পরিধান করতে হবে।\n" +
+                "৬. রাতে চলাচলের সময় টর্চলাইট ব্যবহার করতে হবে।\n" +
+                "৭. ঘুমানোর সময় চারদিকে ভালো করে মশারী গুজে ঘুমাতে হবে।\n" +
+                "৮. বাড়িতে কুকুর-বিড়াল লালন পালন করলে সাপের উপদ্রব কম হবে।\n");
+        hashMap.put("resource","Wildlife and Snake Rescue Team in Bangladesh");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -70,8 +95,7 @@ public class SnakebiteFragment extends Fragment {
                 "৪. বমি বমিভাব বা বমি হওয়া;\n" +
                 "৫. মুখ দিয়ে লালা ঝরে, খাবার ও ঢোক গিলতে অসুবিধা হয় প্রভৃতি;\n" +
                 "৬. তবে অনেক সময় কালাচ প্রজাতির সাপের দংশনে কোন প্রকার ব্যাথা অনুভূত হয়না এবং দংশনের চিহ্ন থাকে না।\n" );
-        hashMap.put("resource", "রিসোর্স - সর্প দংশনে সচেতনতা অ্যাপ");
-        hashMap.put("image", "https://www.rainforesttrust.org/app/uploads/2024/07/Black-Mamba-by-reptiles4all-2shutterstock_190881020-400x257.jpg");
+        hashMap.put("resource", "সর্প দংশনে সচেতনতা অ্যাপ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -82,28 +106,7 @@ public class SnakebiteFragment extends Fragment {
                 "৩. চোখ লাল হয়ে যায় এবং মুখ, নাক, প্রস্রাব, মল ও দাতেঁর গোড়া দিয়ে রক্ত বের হয়;\n" +
                 "৪. শরীরের অভ্যন্তরে রক্তক্ষরণের ফলে রোগী অজ্ঞান হয়ে যেতে পারে;\n" +
                 "৫. পেটে তীব্র ব্যথা, হৎপিন্ডের স্পন্দন দূর্বল হয়ে যায় এবং কিডনির কার্যকারীতা বিকল হয়ে রোগীর মৃত্যু হয়।\n");
-        hashMap.put("resource", "রিসোর্স - সর্প দংশনে সচেতনতা অ্যাপ");
-        hashMap.put("image", "https://www.rainforesttrust.org/app/uploads/2024/07/Black-Mamba-by-reptiles4all-2shutterstock_190881020-400x257.jpg");
-        arrayList.add(hashMap);
-
-        hashMap = new HashMap<>();
-        hashMap.put("title", "সর্প দংশন প্রতিরোধে করণীয়");
-        hashMap.put("detail", "আমাদের দেশে সাধারণত গ্রামাঞ্চলে মানুষ বেশি সৰ্প দংশনের শিকার হয়। সাপ বন জঙ্গল ছাড়াও বাড়িঘরের আশেপাশে থাকে। সর্প দংশন প্রতিরোধ করার উপায়সমূহঃ\n\n" +
-                "\n১. সাপ নিয়ে নাড়াচড়া বা খেলাধুলা করা যাবে না;\n" +
-                "২. সাপ থাকতে পারে এমন জায়গা যেমন- ঘন ঘাস বা ঝোপঝাড়, ইট বা পাথরের ফাঁক, ইঁদুর বা কোন প্রকার গর্ত ইত্যাদি এড়িয়ে চলতে হবে;\n" +
-                "৩. জঙ্গল বা ঝোপঝাড়ে যেতে হলে অবশ্যই লম্বা লাঠি ব্যবহার করতে হবে;\n" +
-                "৪. রাতে চলাফেরার সময় টর্চ লাইট বা অন্য কোনো বাতি ব্যবহার করতে হবে;\n" +
-                "৫. বাড়ির চারপাশ পরিষ্কার পরিচ্ছন্ন রাখতে হবে যাতে সাপ লুকিয়ে থাকতে না পারে। প্রয়োজনে ঘরের চারপাশে ব্লিচিং পাউডার ব্যবহার করতে হবে যাতে পোকামাকড়, ইঁদুরসহ অন্যান্য প্রাণী ঘরে প্রবেশ করতে না পারে;\n\n" +
-                "৬. রাতে মাটিতে ঘুমানো যাবে না;\n" +
-                "৭. রাতে ঘুমানোর সময় অবশ্যই মশারি ব্যবহার করতে হবে ও বিছানার চারপাশে ভালভাবে গুঁজে দিতে হবে;\n" +
-                "৮. ঘরবাড়ি ইঁদুর মুক্ত রাখতে হবে;\n" +
-                "৯. বাড়ির ভেতর-বাহিরে কোন গর্ত থাকলে তা ভরাট করে দিতে হবে;\n" +
-                "১০. মাছ ধরার সময় ‘চাই’ কিংবা ‘জালের' মধ্যে হাত দেওয়ার আগে সাপ আছে কি-না তা দেখে নিতে হবে;\n" +
-                "১১. খালি পায়ে চলাচল না করা;\n" +
-                "১২. কৃষি কাজ করার সময় প্রয়োজনে গামবুট ব্যবহার করতে হবে;\n" +
-                "১৩. সাপ দেখা মাত্রই অহেতুক মারতে যাওয়া যাবে না ইত্যাদি।\n");
-        hashMap.put("resource", "রিসোর্স - সর্প দংশনে সচেতনতা অ্যাপ");
-        hashMap.put("image", "https://www.rainforesttrust.org/app/uploads/2024/07/Black-Mamba-by-reptiles4all-2shutterstock_190881020-400x257.jpg");
+        hashMap.put("resource", "সর্প দংশনে সচেতনতা অ্যাপ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -118,8 +121,7 @@ public class SnakebiteFragment extends Fragment {
                 "৮. সাপে কাটলে তাৎক্ষণিকভাবে শরীরের আংটি, চুরি, ব্রেসলেট, ঘড়ি খুলে ফেলতে হবে;\n" +
                 "৯. ওঝা বা বেদের মাধ্যমে অবৈজ্ঞানিক উপায়ে চিকিৎসা করিয়ে সময় নষ্ট করা যাবে না;\n" +
                 "১০. রোগীকে অবশ্যই যানবাহন যোগে হাসপাতালে নেয়া উচিত এবং সবসময় রোগীকে যানবাহনের মাঝখানে বসিয়ে নিতে হবে।\n");
-        hashMap.put("resource", "রিসোর্স - সর্প দংশনে সচেতনতা অ্যাপ");
-        hashMap.put("image", "https://www.rainforesttrust.org/app/uploads/2024/07/Black-Mamba-by-reptiles4all-2shutterstock_190881020-400x257.jpg");
+        hashMap.put("resource", "সর্প দংশনে সচেতনতা অ্যাপ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -137,8 +139,7 @@ public class SnakebiteFragment extends Fragment {
                 "১১. রাসেল'স ভাইপার, গ্রিন পিট ভাইপার দংশন হলে আক্রান্ত স্থান ফুলে গেলে ছিদ্র করে রক্ত বের করার চেষ্টা করা;\n" +
                 "১২. সাপ হত্যা না করলে রোগী সুস্থ হবে না-এই মতবাদে সাপ ধরতে উদ্বুদ্ধ হওয়া;\n" +
                 "১৩. কড়ি বা বাটি চালান দিয়ে দংশিত সাপকে আনার অপচেষ্টা করা ইত্যাদি।\n");
-        hashMap.put("resource", "রিসোর্স - সর্প দংশনে সচেতনতা অ্যাপ");
-        hashMap.put("image", "https://www.rainforesttrust.org/app/uploads/2024/07/Black-Mamba-by-reptiles4all-2shutterstock_190881020-400x257.jpg");
+        hashMap.put("resource", "সর্প দংশনে সচেতনতা অ্যাপ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -156,8 +157,7 @@ public class SnakebiteFragment extends Fragment {
                 "■ শনি-মঙ্গলবার বিষহীন সাপের বিষ হয়;\n" +
                 "■ সাপের পা দেখলে, ধনী হয়ে যাবে;\n" +
                 "■ যে কোন সাপ দংশন করলে ওঝা ভালো করতে পারে ইত্যাদি।\n");
-        hashMap.put("resource", "রিসোর্স - সর্প দংশনে সচেতনতা অ্যাপ");
-        hashMap.put("image", "https://www.rainforesttrust.org/app/uploads/2024/07/Black-Mamba-by-reptiles4all-2shutterstock_190881020-400x257.jpg");
+        hashMap.put("resource", "সর্প দংশনে সচেতনতা অ্যাপ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -166,25 +166,8 @@ public class SnakebiteFragment extends Fragment {
                 "■ একটি প্রাপ্ত বয়স্ক দাঁড়াশ সাপ বছরে ৮০-১০০ টি ইঁদুর খেয়ে থাকে এবং কৃষকের বন্ধু হিসেবে কাজ করে;\n" +
                 "■ মানুষের জীবন রক্ষায় বিষধর সাপের দংশনের প্রতিষেধক হিসেবে অ্যান্টিভেনম তৈরীতে বিষধর সাপের বিষ ব্যবহৃত হয়;\n" +
                 "■ এছাড়াও সাপের বিষ জীবন রক্ষাকারী ঔষধ তৈরীর কাঁচামাল হিসেবে ব্যবহৃত হয়।\n" );
-        hashMap.put("resource", "রিসোর্স - সর্প দংশনে সচেতনতা অ্যাপ");
-        hashMap.put("image", "https://www.rainforesttrust.org/app/uploads/2024/07/Black-Mamba-by-reptiles4all-2shutterstock_190881020-400x257.jpg");
+        hashMap.put("resource", "সর্প দংশনে সচেতনতা অ্যাপ");
         arrayList.add(hashMap);
-
-        hashMap = new HashMap<>();
-        hashMap.put("title", "সর্প দংশনের চিকিৎসাসেবা");
-        hashMap.put("detail", "সরকারি হিসেবে প্রতি বছরে আমাদের দেশে ৭৫০০ জন মানুষ সর্পদংশনে মৃত্যুবরণ করে । যার মূল কারণ হলো বিষধর ও নির্বিষ সাপ না চেনা, সর্পদংশন প্রতিরোধ, প্রাথমিক ও আধুনিক চিকিৎসা সম্পর্কে সঠিকভাবে না জানা ৷ সর্পদংশন পরবর্তী ওঝার বা বৈদ্যের কাছে গিয়ে মূল্যবান সময় নষ্ট করে দেরীতে মুমূর্ষু অবস্থায় হাসপাতোলে পৌঁছানো ৷\n\n" +
-                "সর্পদংশন চিকিৎসার জন্য বিষক্রিয়ার লক্ষণ বা উপসর্গ দেখে চিকিৎসা প্রদান করা হয়। বিষধর সাপে দংশিত রোগীর চিকিৎসা বলতে অ্যান্টিভেনাম প্রয়োগ একমাত্র উপায়। তবে তা বিষক্রিয়ার লক্ষণ বা উপসর্গ দেখে সর্পদংশনের পর যত তাড়াতাড়ি সম্ভব প্রয়োগ করতে হবে। তাই সর্পদংশনের সঙ্গে সঙ্গে যত দ্রুত সম্ভব রোগীকে নিকটবর্তী সরকারি হাসপাতালে নিয়ে যেতে হবে।\n" );
-        hashMap.put("resource", "রিসোর্স - সর্প দংশনে সচেতনতা অ্যাপ");
-        hashMap.put("image", "https://www.rainforesttrust.org/app/uploads/2024/07/Black-Mamba-by-reptiles4all-2shutterstock_190881020-400x257.jpg");
-        arrayList.add(hashMap);
-
-        hashMap = new HashMap<>();
-        hashMap.put("title", "অ্যান্টিভেনম");
-        hashMap.put("detail", "অ্যান্টিভেনম হলে৷ সাপের বিষের বিরুদ্ধে কার্যকারী একমাত্র উপাদান। স্বাস্থ্য অধিদপ্তর প্রতিবছরই সরকারিভাবে অ্যান্টিভেনম আমদানি করে এবং সরকারি হাসপাতালগুলোতে (মেডিকেল কলেজ হাসপাতাল, জেলা সদর হাসপাতাল ও উপজেলা স্বাস্থ্য কম্পপ্লেক্স) তাদের চাহিদা অনুযায়ী সররবারহ করে থাকে যা, সর্পদংশিত রোগীদের বিনামূল্যে প্রদান করা হয় ৷\n" );
-        hashMap.put("resource", "রিসোর্স - সর্প দংশনে সচেতনতা অ্যাপ");
-        hashMap.put("image", "https://www.rainforesttrust.org/app/uploads/2024/07/Black-Mamba-by-reptiles4all-2shutterstock_190881020-400x257.jpg");
-        arrayList.add(hashMap);
-
 
     }
     //========================= hashmap data created for recyclerview ENDS here ================================
@@ -200,7 +183,7 @@ public class SnakebiteFragment extends Fragment {
             //item view er variable nibo eikhane
             LinearLayout motherLayout, discLayout;
             RelativeLayout itemClicked;
-            ImageView arrowImg, image;
+            ImageView arrowImg;
             TextView question, answer, resource;
 
             public myViewholder(@NonNull View itemView) {
@@ -213,7 +196,6 @@ public class SnakebiteFragment extends Fragment {
                 question = itemView.findViewById(R.id.question);
                 answer = itemView.findViewById(R.id.answer);
                 resource = itemView.findViewById(R.id.author);
-                image = itemView.findViewById(R.id.bookImg);
 
             }
         }
@@ -250,9 +232,9 @@ public class SnakebiteFragment extends Fragment {
             holder.discLayout.setVisibility(isExpanded ? View.VISIBLE : View.GONE);
 
             if (isDarkMode) {
-                holder.motherLayout.setBackgroundColor(isExpanded ? Color.parseColor("#724CAF50") : Color.parseColor("#33000000"));
+                holder.motherLayout.setBackgroundColor(isExpanded ? Color.parseColor("#95166A16") : Color.parseColor("#424242"));
             }else {
-                holder.motherLayout.setBackgroundColor(isExpanded ? Color.parseColor("#724CAF50") : Color.parseColor("#FFFFF0"));
+                holder.motherLayout.setBackgroundColor(isExpanded ? Color.parseColor("#D8C2FFC5") : Color.parseColor("#FFFFF0"));
             }
 
             holder.arrowImg.setImageResource(isExpanded ? R.drawable.uparrow : R.drawable.downarrow);

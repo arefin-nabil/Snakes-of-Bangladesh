@@ -63,7 +63,7 @@ public class VenomousFragment extends Fragment {
 
         loadinglottie.setVisibility(View.VISIBLE);
 
-        String url = "https://arefinnabil.site/venemous.json";
+        String url = "https://files.binarybardbd.com/Snakesbd/json/venemous.json";
         JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
                     @Override

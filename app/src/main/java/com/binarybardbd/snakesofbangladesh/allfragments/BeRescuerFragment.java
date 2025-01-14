@@ -69,7 +69,7 @@ public class BeRescuerFragment extends Fragment {
 
         loadinglottie.setVisibility(View.VISIBLE);
 
-        String url = "https://www.arefinnabil.site/rescrequest.json";
+        String url = "https://files.binarybardbd.com/Snakesbd/json/berescuer.json";
 
         JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
@@ -127,10 +127,8 @@ public class BeRescuerFragment extends Fragment {
         RequestQueue queue = Volley.newRequestQueue(getContext());
         queue.add(arrayRequest);
 
-
         return view;
     }
-
 
     private class MyAdapter extends RecyclerView.Adapter<MyAdapter.MyViewHolder> {
         private final Context context;
@@ -183,9 +181,7 @@ public class BeRescuerFragment extends Fragment {
                     .placeholder(R.drawable.loadingimg)
                     .into(holder.image);
 
-            // OnClick to view full image
             holder.seemorebtn.setOnClickListener(v -> {
-
                 new AdmobAd(getActivity(), new AdmobAdCallBack() {
                     @Override
                     public void onAdDismissed() {
@@ -201,10 +197,8 @@ public class BeRescuerFragment extends Fragment {
 
                         context.startActivity(intent);
                         ((AppCompatActivity) context).overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-
                     }
                 }).showAdmobInterstitial(true);
-
             });
 
             // Animation

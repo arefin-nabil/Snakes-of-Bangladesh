@@ -32,7 +32,7 @@
         android:id="@+id/searchview"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:queryHint="নাম অথবা জেলা লিখে সার্চ করুন..."
+        app:queryHint="নাম অথবা ঠিকানা লিখে সার্চ করুন..."
         app:iconifiedByDefault="false"
         android:background="@drawable/searchbg"
         app:layout_constraintStart_toStartOf="parent"

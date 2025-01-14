@@ -82,7 +82,7 @@ public class RescuerListFragment extends Fragment {
         loadinglottie.setVisibility(View.VISIBLE);
         searchview.setVisibility(View.GONE);
 
-        String url = "https://arefinnabil.site/rescuerlist.json";
+        String url = "https://files.binarybardbd.com/Snakesbd/json/rescuerlist.json";
 
         JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {

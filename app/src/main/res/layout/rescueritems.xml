@@ -37,8 +37,8 @@
 
                 <ImageView
                     android:id="@+id/rescuerprofileimg"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
+                    android:layout_width="@dimen/_50sdp"
+                    android:layout_height="@dimen/_50sdp"
                     android:layout_gravity="center"
                     android:src="@drawable/logo"
                     android:layout_centerVertical="true"
@@ -62,7 +62,7 @@
                         android:padding="2dp"
                         android:text=""
                         android:textColor="@android:color/black"
-                        android:textSize="@dimen/_14ssp"
+                        android:textSize="@dimen/_13ssp"
                         android:textStyle="bold"
                         />
 
@@ -78,7 +78,7 @@
                             android:padding="2dp"
                             android:text="ঠিকানা:"
                             android:textColor="@android:color/black"
-                            android:textSize="@dimen/_14ssp"
+                            android:textSize="@dimen/_12ssp"
                             />
 
                         <TextView
@@ -91,8 +91,8 @@
                             android:paddingTop="2dp"
                             android:text=""
                             android:textColor="@android:color/black"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
+                            android:textSize="@dimen/_12ssp"
+                            />
 
                     </LinearLayout>
 
@@ -108,8 +108,8 @@
                             android:padding="2dp"
                             android:text="Mobile: "
                             android:textColor="@android:color/black"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
+                            android:textSize="@dimen/_12ssp"
+                            />
                         <TextView
                             android:id="@+id/number"
                             android:layout_width="match_parent"
@@ -117,7 +117,7 @@
                             android:padding="2dp"
                             android:text=""
                             android:textColor="@android:color/black"
-                            android:textSize="@dimen/_14ssp"
+                            android:textSize="@dimen/_12ssp"
                             />
 
 

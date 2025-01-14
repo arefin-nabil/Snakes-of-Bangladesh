@@ -82,7 +82,7 @@ public class MediHospListFragment extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.setAdapter(new myAdapter(getContext(), arrayList));
 
-        String url = "https://www.arefinnabil.site/medicalclg.json";
+        String url = "https://files.binarybardbd.com/Snakesbd/json/medicalclg.json";
 
         JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
@@ -207,13 +207,13 @@ public class MediHospListFragment extends Fragment {
                 }
             });
 
-//            holder.locationicon.setOnClickListener(v -> {
-//                Intent intent = new Intent(Intent.ACTION_VIEW);
-//                intent.setData(Uri.parse(location));
-//                if (intent.resolveActivity(getPackageManager()) != null) {
-//                    startActivity(intent);
-//                }
-//            });
+            holder.locationicon.setOnClickListener(v -> {
+                Intent intent = new Intent(Intent.ACTION_VIEW);
+                intent.setData(Uri.parse(location));
+                if (intent.resolveActivity(getActivity().getPackageManager()) != null) {
+                    startActivity(intent);
+                }
+            });
 
             // Animate item view
             holder.itemView.startAnimation(AnimationUtils.loadAnimation(context, android.R.anim.slide_in_left));

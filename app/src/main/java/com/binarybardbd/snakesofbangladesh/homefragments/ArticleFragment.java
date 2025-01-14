@@ -141,8 +141,8 @@ public class ArticleFragment extends Fragment {
         hashMap = new HashMap<>();
         hashMap.put("title11", "সাপের বিষের তীব্রতা কীভাবে পরিমাপ করা হয়?");
         hashMap.put("author11", "ফেরদৌস আলম");
-        hashMap.put("coverimg11", "https://www.arefinnabil.site/imageresource/articleimg/offline_art1.jpg");
-        hashMap.put("authorimg11", "https://www.arefinnabil.site/imageresource/rescuer/ferdousalam.jpg");
+        hashMap.put("coverimg11", "https://files.binarybardbd.com/Snakesbd/imgs/article/offline_art1.jpg");
+        hashMap.put("authorimg11", "https://files.binarybardbd.com/Snakesbd/imgs/rescuer/ferdousalam.jpg");
         hashMap.put("authordesc11", "President, WSRTBD");
         hashMap.put("text11", "আমাদের অনেকের মনে প্রশ্ন জাগে, 'সাপের বিষের তীব্রতা কীভাবে পরিমাপ করা হয়?' আসুন জেনে নেই বিষের তীব্রতা পরিমাপের পদ্ধতি। \n" +
                 "বিষের তীব্রতার পরিমাপক হলো Median Lethal Dose (LD50)। এই পদ্ধতিতে, যত সংখ্যক প্রাণীর ওপর পরীক্ষা করা হয়, তাদের অর্ধেক (৫০%) প্রাণীকে মারতে যতটা বিষ প্রয়োজন, তার কেজিপ্রতি পরিমাণই হচ্ছে LD50.\n" +
@@ -164,8 +164,8 @@ public class ArticleFragment extends Fragment {
         hashMap2 = new HashMap<>();
         hashMap2.put("title", "সাপ সম্পর্কে ১০ টি অজানা তথ্য");
         hashMap2.put("author", "নাবিদ আল জুবায়ের");
-        hashMap2.put("coverimg", "https://www.arefinnabil.site/imageresource/articleimg/offline_art2.jpg");
-        hashMap2.put("authorimg", "https://www.arefinnabil.site/imageresource/articleimg/nabiladjubayer.jpg");
+        hashMap2.put("coverimg", "https://files.binarybardbd.com/Snakesbd/imgs/article/offline_art2.jpg");
+        hashMap2.put("authorimg", "https://files.binarybardbd.com/Snakesbd/imgs/rescuer/nabidaljubayer.jpg");
         hashMap2.put("authordesc", "Organizing Secretary, WSRTBD");
         hashMap2.put("text1", "সাপ দেখে ভয় পায়না এমন লোক পাওয়া দুষ্কর। সাপ সম্পর্কে ভুল তথ্য জানার ফলে মানুষ সাপকে ভয় পায়, ভয় না পেয়ে একটু সতর্ক থাকলেই সাপে কামড় এড়ানো সম্ভব। সাপের প্রতি মানুষের ব্যপক আগ্রহ, আগ্রহের মাত্রা বৃদ্ধি করতে সাপ সম্পর্কে এমন কিছু তথ্য দিবো যেগুলো হয়তো কখনো জানা ছিলোনা আপনাদের!\n" +
                 "\n১. সাপের দৈহিক বৃদ্ধি কখনো থেমে যায় না। সাধারণত প্রাণীদের বৃদ্ধি একটা নির্দিষ্ট বয়স পর্যন্ত চলমান থাকে। তারপর দৈহিক বৃদ্ধি বন্ধ হয়ে যায়। সাপের বয়সের সাথে বৃদ্ধির গতি কমলেও দৈহিক বৃদ্ধি থেমে থাকে না। \n" +

@@ -97,7 +97,7 @@ public class ArticleListFragment extends Fragment {
         loadinglottie.setVisibility(View.VISIBLE);
         searchview.setVisibility(View.GONE);
 
-        String url = "https://www.arefinnabil.site/articlelist.json";
+        String url = "https://files.binarybardbd.com/Snakesbd/json/articlelist.json";
 
         JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
@@ -260,6 +260,7 @@ public class ArticleListFragment extends Fragment {
                             requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
 
                         }
+
                     }).showAdmobInterstitial(true);
 
                 }else {

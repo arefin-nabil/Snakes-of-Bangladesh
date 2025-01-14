@@ -7,10 +7,7 @@ import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AlertDialog;
-<<<<<<< HEAD
 import androidx.appcompat.widget.AppCompatButton;
-=======
->>>>>>> 8951e4c15714e551f1f1c9e7140b96dcb1b58c62
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
@@ -47,7 +44,7 @@ public class MenuFragment extends Fragment {
         shareapp.setOnClickListener(V -> shareapp());
         rateus.setOnClickListener(V -> openPlayStore());
         privacy.setOnClickListener(V -> {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://sites.google.com/view/nabilprivacypolicy/home"));
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://snakesofbd.binarybardbd.com/privacy/"));
             startActivity(intent);
         });
         wildlifeact.setOnClickListener(V -> showWildlifeActDialog());
@@ -105,7 +102,7 @@ public class MenuFragment extends Fragment {
 
         // dialog btn workable
         closebutton.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.arefinnabil.site/imageresource/Wildlife%20Act%202012.pdf"));
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://files.binarybardbd.com/Snakesbd/pdf/WildlifeAct2012.pdf"));
             startActivity(intent);
             dialog.dismiss();
 
@@ -119,11 +116,8 @@ public class MenuFragment extends Fragment {
         LayoutInflater inflater = getLayoutInflater();
         android.view.View customView = inflater.inflate(R.layout.contactusdialog, null);
 
-<<<<<<< HEAD
         AppCompatButton emailbutton = customView.findViewById(R.id.emailbutton);
-=======
-        Button emailbutton = customView.findViewById(R.id.emailbutton);
->>>>>>> 8951e4c15714e551f1f1c9e7140b96dcb1b58c62
+
 
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         builder.setView(customView);

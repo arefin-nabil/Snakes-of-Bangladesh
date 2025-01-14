@@ -58,7 +58,7 @@
                                     android:padding="5dp"
                                     android:text="জলাতঙ্ক রোগ কীভাবে সংক্রামিত হয়?"
                                     android:textColor="@color/black"
-                                    android:textSize="18sp"
+                                    android:textSize="@dimen/_13ssp"
                                     android:textStyle="bold" />
 
                             </LinearLayout>
@@ -89,7 +89,7 @@
                                 android:textColor="@android:color/black"
                                 android:textAlignment="viewStart"
                                 android:padding="5dp"
-                                android:textSize="@dimen/_14ssp"
+                                android:textSize="@dimen/_13ssp"
                                 />
                             <TextView
                                 android:layout_width="match_parent"
@@ -99,7 +99,7 @@
                                 android:gravity="center"
                                 android:textColor="@color/black"
                                 android:padding="5dp"
-                                android:textSize="@dimen/_13ssp"
+                                android:textSize="@dimen/_12ssp"
                                 />
                         </LinearLayout>
 
@@ -145,7 +145,7 @@
                                     android:padding="5dp"
                                     android:text="সামুদ্রিক সাপ কীভাবে নিশ্বাস নেয়?"
                                     android:textColor="@color/black"
-                                    android:textSize="18sp"
+                                    android:textSize="@dimen/_13ssp"
                                     android:textStyle="bold" />
 
                             </LinearLayout>
@@ -176,7 +176,7 @@
                                 android:textColor="@android:color/black"
                                 android:textAlignment="viewStart"
                                 android:padding="5dp"
-                                android:textSize="@dimen/_14ssp"
+                                android:textSize="@dimen/_13ssp"
                                 />
                             <TextView
                                 android:layout_width="match_parent"
@@ -186,7 +186,7 @@
                                 android:gravity="center"
                                 android:textColor="@color/black"
                                 android:padding="5dp"
-                                android:textSize="@dimen/_13ssp"
+                                android:textSize="@dimen/_12ssp"
                                 />
                         </LinearLayout>
 
@@ -232,7 +232,7 @@
                                     android:padding="5dp"
                                     android:text="সাপের জিহ্বা কেন দ্বিখন্ডিত থাকে?"
                                     android:textColor="@color/black"
-                                    android:textSize="18sp"
+                                    android:textSize="@dimen/_13ssp"
                                     android:textStyle="bold" />
 
                             </LinearLayout>
@@ -263,7 +263,7 @@
                                 android:textColor="@android:color/black"
                                 android:textAlignment="viewStart"
                                 android:padding="5dp"
-                                android:textSize="@dimen/_14ssp"
+                                android:textSize="@dimen/_13ssp"
                                 />
                             <TextView
                                 android:layout_width="match_parent"
@@ -273,7 +273,7 @@
                                 android:gravity="center"
                                 android:textColor="@color/black"
                                 android:padding="5dp"
-                                android:textSize="@dimen/_13ssp"
+                                android:textSize="@dimen/_12ssp"
                                 />
                         </LinearLayout>
 
@@ -319,7 +319,7 @@
                                     android:padding="5dp"
                                     android:text="কোনো সাপকে কি পোষ মানানো সম্ভব?"
                                     android:textColor="@color/black"
-                                    android:textSize="18sp"
+                                    android:textSize="@dimen/_13ssp"
                                     android:textStyle="bold" />
 
                             </LinearLayout>
@@ -350,7 +350,7 @@
                                 android:textColor="@android:color/black"
                                 android:textAlignment="viewStart"
                                 android:padding="5dp"
-                                android:textSize="@dimen/_14ssp"
+                                android:textSize="@dimen/_13ssp"
                                 />
                             <TextView
                                 android:layout_width="match_parent"
@@ -360,7 +360,7 @@
                                 android:gravity="center"
                                 android:textColor="@color/black"
                                 android:padding="5dp"
-                                android:textSize="@dimen/_13ssp"
+                                android:textSize="@dimen/_12ssp"
                                 />
                         </LinearLayout>
 
@@ -397,7 +397,7 @@
                     android:padding="@dimen/_10sdp"
                     android:text="আরো প্রশ্নোত্তর দেখুন..."
                     android:textColor="@color/black"
-                    android:textSize="@dimen/_18ssp"
+                    android:textSize="@dimen/_16ssp"
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"

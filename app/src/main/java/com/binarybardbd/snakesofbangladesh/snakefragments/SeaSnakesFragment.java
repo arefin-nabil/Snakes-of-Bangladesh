@@ -62,7 +62,7 @@ public class SeaSnakesFragment extends Fragment {
 
         loadinglottie.setVisibility(View.VISIBLE);
 
-        String url = "https://arefinnabil.site/seasnakes.json";
+        String url = "https://files.binarybardbd.com/Snakesbd/json/seasnakes.json";
         JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
                     @Override

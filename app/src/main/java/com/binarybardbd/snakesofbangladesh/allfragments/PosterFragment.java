@@ -82,7 +82,7 @@ public class PosterFragment extends Fragment {
     private void loadImages() {
         loadinglottie.setVisibility(View.VISIBLE);
 
-        String url = "https://www.arefinnabil.site/imagelist.json";
+        String url = "https://files.binarybardbd.com/Snakesbd/json/poster.json";
 
         JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
@@ -167,7 +167,6 @@ public class PosterFragment extends Fragment {
                 intent.putExtra("image", imageUrl);
                 context.startActivity(intent);
                 ((AppCompatActivity) context).overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-
             });
 
             // Animation

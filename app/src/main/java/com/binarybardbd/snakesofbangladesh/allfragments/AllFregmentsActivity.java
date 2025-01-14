@@ -144,7 +144,23 @@ public class AllFregmentsActivity extends AppCompatActivity {
             RescuerRequest();
         }
 
+        String fragmentToLoad14 = getIntent().getStringExtra("load_fragment");
+        if ("PhotoView".equals(fragmentToLoad14)) {
 
+            Intent intent = getIntent();
+            String image = intent.getStringExtra("image");
+            PhotoViewFragment PhotoViewFragment = new PhotoViewFragment();
+            Bundle bundle = new Bundle();
+            bundle.putString("image", image);
+
+            PhotoViewFragment.setArguments(bundle);
+
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.framelayout1, PhotoViewFragment)
+                    .commit();
+
+        }
 
     }
 
