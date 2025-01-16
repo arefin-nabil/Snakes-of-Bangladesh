@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/Night_BG"
     android:orientation="vertical"
-    tools:context=".allfragments.EmergencyFragment">
+    tools:context=".listfragments.EmergencyFragment">
 
     <ScrollView
         android:layout_width="match_parent"

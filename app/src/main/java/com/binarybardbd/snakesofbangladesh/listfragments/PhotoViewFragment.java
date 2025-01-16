@@ -1,6 +1,4 @@
-package com.binarybardbd.snakesofbangladesh.allfragments;
-
-import static android.content.Intent.getIntent;
+package com.binarybardbd.snakesofbangladesh.listfragments;
 
 import android.os.Bundle;
 
@@ -9,7 +7,6 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import com.binarybardbd.snakesofbangladesh.R;
 import com.bumptech.glide.Glide;

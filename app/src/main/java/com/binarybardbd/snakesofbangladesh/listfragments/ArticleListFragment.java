@@ -51,7 +51,7 @@ public class ArticleListFragment extends Fragment {
     ArrayList<HashMap<String, String>> arrayList = new ArrayList<>();
     HashMap<String, String> hashMap;
     private long lastAdShownTime = 0; // Initialize to 0 (no ad shown yet)
-    private static final long AD_INTERVAL = 180000; // 3 minute in milliseconds
+    private static final long AD_INTERVAL = 300000; // 5 minute in milliseconds
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -239,7 +239,6 @@ public class ArticleListFragment extends Fragment {
 
                 // Check if 1 minute has passed since the last ad was shown
                 if (currentTime - lastAdShownTime >= AD_INTERVAL) {
-                    // Show the ad
                     new AdmobAd(getActivity(), new AdmobAdCallBack() {
                         @Override
                         public void onAdDismissed() {

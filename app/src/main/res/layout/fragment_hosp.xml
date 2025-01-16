@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".allfragments.HospFragment"
+    tools:context=".listfragments.HospFragment"
     android:background="@color/Day_BG"
     >
 
@@ -19,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="বাংলাদেশের প্রায় প্রতিটি মেডিক্যাল কলেজ ও জেলা সদর হাসপাতালে সাপে কামড়ের যথাযথ চিকিৎসা সেবা ও এন্টিভেনম মজুদ আছে।"
-            android:textSize="@dimen/_18sdp"
+            android:textSize="@dimen/_18ssp"
             android:textColor="@color/black"
             android:gravity="center"
             />
@@ -28,7 +28,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="সরকারি হাসপাতাল সমূহে সাপে কামড়ের চিকিৎসা সেবা সম্পূর্ন ফ্রি। তবে বেশ কিছু বেসরকারি ও প্রাইভেট হাসপাতালেও সাপে কামড়ের যথাযথ চিকিৎসা সেবা প্রদান করা হয়ে থাকে।"
-            android:textSize="@dimen/_15sdp"
+            android:textSize="@dimen/_15ssp"
             android:textColor="@color/black"
             android:gravity="center"
             />

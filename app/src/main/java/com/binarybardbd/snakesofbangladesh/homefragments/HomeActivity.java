@@ -11,12 +11,13 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.OnBackPressedDispatcher;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.splashscreen.SplashScreen;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
+import com.bdtopcoder.smartadmob.AdmobAd;
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
 import com.binarybardbd.snakesofbangladesh.listfragments.SearchFragmentActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
@@ -30,8 +31,16 @@ public class HomeActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
+
+
+
+        AdmobAd admobAd = new AdmobAd(this);
+        admobAd.initializeAdmobAd();
+        admobAd.loadAdmobInterstitialAd();
+
 
         bottomnav = findViewById(R.id.bottomnav);
         menu = findViewById(R.id.menu);

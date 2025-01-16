@@ -25,6 +25,7 @@
             android:layout_gravity="center"
             android:src="@drawable/back"
             app:tint="@color/Theme_color"
+            android:contentDescription="Back"
             />
 
         <TextView

@@ -37,11 +37,6 @@ public class SnakeListActivity extends AppCompatActivity {
         backbtn = findViewById(R.id.backbtn);
         tooltitel = findViewById(R.id.tooltitel);
 
-        MyAdmob.checkAdStatus(this);
-
-        AdmobAd admobAd = new AdmobAd(this);
-        admobAd.loadBanner(findViewById(R.id.bannerAd));
-
         //---------- Marquee Text for ToolBar -----------
         tooltitel.setEllipsize(TextUtils.TruncateAt.MARQUEE);
         tooltitel.setMarqueeRepeatLimit(-1);
@@ -106,9 +101,5 @@ public class SnakeListActivity extends AppCompatActivity {
         TabLayoutAdapter adapter = new TabLayoutAdapter(this, tabs);
         viewpager.setAdapter(adapter);
     }
-
-
-
-
 
 }

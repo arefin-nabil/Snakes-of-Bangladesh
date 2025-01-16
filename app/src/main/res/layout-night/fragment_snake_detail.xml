@@ -89,6 +89,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/_10sdp"
+                android:contentDescription="Snake Image"
                 />
             <TextView
                 android:id="@+id/textView3"
@@ -107,6 +108,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/_10sdp"
+                android:contentDescription="Snake Image"
                 />
             <TextView
                 android:id="@+id/textView4"
@@ -125,6 +127,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/_10sdp"
+                android:contentDescription="Snake Image"
                 />
             <TextView
                 android:id="@+id/textView5"

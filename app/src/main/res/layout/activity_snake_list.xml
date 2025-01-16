@@ -23,6 +23,7 @@
             android:layout_height="27dp"
             android:layout_gravity="center"
             android:src="@drawable/back"
+            android:contentDescription="Back"
             />
 
         <TextView
@@ -63,17 +64,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/tablayout"
-        android:layout_above="@+id/bannerAd"
         />
-
-
-    <LinearLayout
-        android:id="@+id/bannerAd"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_alignParentBottom="true"
-        />
-
 
 </RelativeLayout>

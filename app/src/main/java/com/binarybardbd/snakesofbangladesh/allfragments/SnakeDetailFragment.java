@@ -17,6 +17,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.binarybardbd.snakesofbangladesh.R;
+import com.binarybardbd.snakesofbangladesh.listfragments.SearchFragmentActivity;
 import com.bumptech.glide.Glide;
 
 public class SnakeDetailFragment extends Fragment {
@@ -105,7 +106,7 @@ public class SnakeDetailFragment extends Fragment {
 
 
             image1.setOnClickListener(v -> {
-                Intent intent = new Intent(requireContext(), AllFregmentsActivity.class);
+                Intent intent = new Intent(requireContext(), SearchFragmentActivity.class);
                 intent.putExtra("load_fragment", "PhotoView");
                 intent.putExtra("image", simage1);
                 startActivity(intent);
@@ -113,7 +114,7 @@ public class SnakeDetailFragment extends Fragment {
             });
 
             image2.setOnClickListener(v -> {
-                Intent intent = new Intent(requireContext(), AllFregmentsActivity.class);
+                Intent intent = new Intent(requireContext(), SearchFragmentActivity.class);
                 intent.putExtra("load_fragment", "PhotoView");
                 intent.putExtra("image", simage2);
                 startActivity(intent);
@@ -121,7 +122,7 @@ public class SnakeDetailFragment extends Fragment {
             });
 
             image3.setOnClickListener(v -> {
-                Intent intent = new Intent(requireContext(), AllFregmentsActivity.class);
+                Intent intent = new Intent(requireContext(), SearchFragmentActivity.class);
                 intent.putExtra("load_fragment", "PhotoView");
                 intent.putExtra("image", simage3);
                 startActivity(intent);

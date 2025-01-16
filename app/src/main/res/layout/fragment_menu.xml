@@ -61,11 +61,13 @@
             <RelativeLayout
                 android:id="@+id/aboutapp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="50dp"
                 android:padding="10dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
+                android:layout_gravity="center"
+                android:gravity="center"
                 >
 
                 <ImageView
@@ -113,7 +115,9 @@
             <RelativeLayout
                 android:id="@+id/privacy"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="50dp"
+                android:layout_gravity="center"
+                android:gravity="center"
                 android:padding="10dp"
                 android:clickable="true"
                 android:focusable="true"
@@ -166,7 +170,9 @@
             <RelativeLayout
                 android:id="@+id/wildlifeact"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="50dp"
+                android:layout_gravity="center"
+                android:gravity="center"
                 android:padding="10dp"
                 android:clickable="true"
                 android:focusable="true"
@@ -227,7 +233,9 @@
             <RelativeLayout
                 android:id="@+id/shareapp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="50dp"
+                android:layout_gravity="center"
+                android:gravity="center"
                 android:padding="10dp"
                 android:clickable="true"
                 android:focusable="true"
@@ -280,7 +288,9 @@
             <RelativeLayout
                 android:id="@+id/contactus"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="50dp"
+                android:layout_gravity="center"
+                android:gravity="center"
                 android:padding="10dp"
                 android:clickable="true"
                 android:focusable="true"
@@ -333,7 +343,9 @@
             <RelativeLayout
                 android:id="@+id/rateus"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="50dp"
+                android:layout_gravity="center"
+                android:gravity="center"
                 android:padding="10dp"
                 android:clickable="true"
                 android:focusable="true"

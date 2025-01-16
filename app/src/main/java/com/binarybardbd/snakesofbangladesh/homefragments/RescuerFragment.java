@@ -53,7 +53,7 @@ public class RescuerFragment extends Fragment {
         reqrescuer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getActivity(), AllFregmentsActivity.class);
+                Intent intent = new Intent(getActivity(), SearchFragmentActivity.class);
                 intent.putExtra("load_fragment", "BerescuerFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);

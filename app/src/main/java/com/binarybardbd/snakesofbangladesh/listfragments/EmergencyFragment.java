@@ -1,4 +1,4 @@
-package com.binarybardbd.snakesofbangladesh.allfragments;
+package com.binarybardbd.snakesofbangladesh.listfragments;
 
 import android.content.ClipData;
 import android.content.ClipboardManager;

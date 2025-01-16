@@ -1,4 +1,4 @@
-package com.binarybardbd.snakesofbangladesh.allfragments;
+package com.binarybardbd.snakesofbangladesh.listfragments;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -11,7 +11,6 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.listfragments.SearchFragmentActivity;
 
 public class HospFragment extends Fragment {
     CardView medicalcollage, zelasadar;

@@ -59,7 +59,7 @@
                 android:layout_marginLeft="@dimen/_10sdp"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:layout_marginRight="@dimen/_10sdp"
-                android:layout_marginBottom="@dimen/_15sdp"
+                android:layout_marginBottom="@dimen/_18sdp"
                 android:layout_weight="1"
                 android:clickable="true"
                 android:elevation="@dimen/_5sdp"

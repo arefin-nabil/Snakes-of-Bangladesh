@@ -7,7 +7,7 @@
     android:background="@color/Day_BG"
     android:gravity="center"
     android:orientation="vertical"
-    tools:context=".allfragments.AboutAppFragment">
+    tools:context=".listfragments.AboutAppFragment">
 
     <ScrollView
         android:layout_width="match_parent"

@@ -1,5 +1,6 @@
 package com.binarybardbd.snakesofbangladesh.listfragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.FrameLayout;
@@ -13,7 +14,6 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.allfragments.AboutAppFragment;
 
 public class SearchFragmentActivity extends AppCompatActivity {
     FrameLayout frameLayout;
@@ -89,8 +89,70 @@ public class SearchFragmentActivity extends AppCompatActivity {
 
         String fragmentToLoad7 = getIntent().getStringExtra("load_fragment");
         if ("AboutAppFragment".equals(fragmentToLoad7)) {
+            //menuFragment theke eikhane dtaa ana hoyse
             fragmentTransaction.replace(R.id.framelayout1, new AboutAppFragment());
         }
+
+        String fragmentToLoad8 = getIntent().getStringExtra("load_fragment");
+        if ("EmergencyFragment".equals(fragmentToLoad8)) {
+            //home fragment theke data eikhane parse kora hoyeche
+            fragmentTransaction.replace(R.id.framelayout1, new EmergencyFragment());
+        }
+
+        String fragmentToLoad9 = getIntent().getStringExtra("load_fragment");
+        if ("BerescuerFragment".equals(fragmentToLoad9)) {
+            //home er rescuer fragment theke data eikhane parse kora hoyeche
+            fragmentTransaction.replace(R.id.framelayout1, new BeRescuerFragment());
+        }
+
+
+        String fragmentToLoad10 = getIntent().getStringExtra("load_fragment");
+        if ("PhotoViewFragment".equals(fragmentToLoad10)) {
+
+            //Poster fragment theke data eikhan parse kora hoyeche
+
+            Intent intent = getIntent();
+            String image = intent.getStringExtra("image");
+            PhotoViewFragment PhotoViewFragment = new PhotoViewFragment();
+            Bundle bundle = new Bundle();
+            bundle.putString("image", image);
+
+            PhotoViewFragment.setArguments(bundle);
+
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.framelayout1, PhotoViewFragment)
+                    .commit();
+
+        }
+
+
+        String fragmentToLoad11 = getIntent().getStringExtra("load_fragment");
+        if ("PhotoView".equals(fragmentToLoad11)) {
+
+            //snake detail fragment theke data eikhane parse kora hoyeche
+
+            Intent intent = getIntent();
+            String image = intent.getStringExtra("image");
+            PhotoViewFragment PhotoViewFragment = new PhotoViewFragment();
+            Bundle bundle = new Bundle();
+            bundle.putString("image", image);
+
+            PhotoViewFragment.setArguments(bundle);
+
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.framelayout1, PhotoViewFragment)
+                    .commit();
+
+        }
+
+        String fragmentToLoad12 = getIntent().getStringExtra("load_fragment");
+        if ("HospFragment".equals(fragmentToLoad12)) {
+            //home fragment theke dat aeikhane ashche
+            fragmentTransaction.replace(R.id.framelayout1, new HospFragment());
+        }
+
 
     }
 

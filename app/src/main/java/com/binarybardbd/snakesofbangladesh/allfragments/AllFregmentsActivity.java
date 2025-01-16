@@ -16,7 +16,10 @@ import androidx.fragment.app.FragmentTransaction;
 import com.bdtopcoder.smartadmob.AdmobAd;
 import com.binarybardbd.snakesofbangladesh.MyAdmob;
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.listfragments.MenuFragment;
+import com.binarybardbd.snakesofbangladesh.listfragments.BeRescuerFragment;
+import com.binarybardbd.snakesofbangladesh.listfragments.EmergencyFragment;
+import com.binarybardbd.snakesofbangladesh.listfragments.HospFragment;
+import com.binarybardbd.snakesofbangladesh.listfragments.PhotoViewFragment;
 
 public class AllFregmentsActivity extends AppCompatActivity {
     FrameLayout frameLayout;
@@ -48,7 +51,6 @@ public class AllFregmentsActivity extends AppCompatActivity {
         //---------- Back Button -----------
 
 
-
         //---------- Marquee Text for ToolBar -----------
         tooltitel.setEllipsize(TextUtils.TruncateAt.MARQUEE);
         tooltitel.setMarqueeRepeatLimit(-1);
@@ -71,25 +73,13 @@ public class AllFregmentsActivity extends AppCompatActivity {
             fragmentTransaction.replace(R.id.framelayout1, new SnakebiteFragment());
         }
 
-        String fragmentToLoad2 = getIntent().getStringExtra("load_fragment");
-        if ("HospFragment".equals(fragmentToLoad2)) {
-            fragmentTransaction.replace(R.id.framelayout1, new HospFragment());
-        }
+
 
         String fragmentToLoad3 = getIntent().getStringExtra("load_fragment");
         if ("PosterFragment".equals(fragmentToLoad3)) {
             fragmentTransaction.replace(R.id.framelayout1, new PosterFragment());
         }
 
-        String fragmentToLoad4 = getIntent().getStringExtra("load_fragment");
-        if ("EmergencyFragment".equals(fragmentToLoad4)) {
-            fragmentTransaction.replace(R.id.framelayout1, new EmergencyFragment());
-        }
-
-        String fragmentToLoad5 = getIntent().getStringExtra("load_fragment");
-        if ("BerescuerFragment".equals(fragmentToLoad5)) {
-            fragmentTransaction.replace(R.id.framelayout1, new BeRescuerFragment());
-        }
 
         String fragmentToLoad6 = getIntent().getStringExtra("load_fragment");
         if ("NonVenomFragment".equals(fragmentToLoad6)) {
@@ -121,46 +111,12 @@ public class AllFregmentsActivity extends AppCompatActivity {
             ArticleDetail();
         }
 
-        String fragmentToLoad12 = getIntent().getStringExtra("load_fragment");
-        if ("PhotoViewFragment".equals(fragmentToLoad12)) {
-
-            Intent intent = getIntent();
-            String image = intent.getStringExtra("image");
-            PhotoViewFragment PhotoViewFragment = new PhotoViewFragment();
-            Bundle bundle = new Bundle();
-            bundle.putString("image", image);
-
-            PhotoViewFragment.setArguments(bundle);
-
-            getSupportFragmentManager()
-                    .beginTransaction()
-                    .replace(R.id.framelayout1, PhotoViewFragment)
-                    .commit();
-
-        }
 
         String fragmentToLoad13 = getIntent().getStringExtra("load_fragment");
         if ("RescuerRequestFragment".equals(fragmentToLoad13)) {
             RescuerRequest();
         }
 
-        String fragmentToLoad14 = getIntent().getStringExtra("load_fragment");
-        if ("PhotoView".equals(fragmentToLoad14)) {
-
-            Intent intent = getIntent();
-            String image = intent.getStringExtra("image");
-            PhotoViewFragment PhotoViewFragment = new PhotoViewFragment();
-            Bundle bundle = new Bundle();
-            bundle.putString("image", image);
-
-            PhotoViewFragment.setArguments(bundle);
-
-            getSupportFragmentManager()
-                    .beginTransaction()
-                    .replace(R.id.framelayout1, PhotoViewFragment)
-                    .commit();
-
-        }
 
     }
 

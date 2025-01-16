@@ -116,7 +116,6 @@ public class RescuerListFragment extends Fragment {
                                 recyclerView.setAdapter(adapter);
                                 recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-
                             }
 
                         } catch (JSONException e) {

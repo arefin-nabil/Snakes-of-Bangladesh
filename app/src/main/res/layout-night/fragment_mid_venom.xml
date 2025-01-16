@@ -18,6 +18,7 @@
         app:lottie_loop="false"
         app:lottie_rawRes="@raw/nointernet"
         android:visibility="gone"
+        android:contentDescription="nointernet"
         />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -28,6 +29,7 @@
         android:scrollbars="none"
         android:paddingTop="@dimen/_5sdp"
         android:paddingBottom="@dimen/_5sdp"
+        android:contentDescription="items"
         />
 
     <LinearLayout
@@ -37,7 +39,8 @@
         android:layout_centerInParent="true"
         android:gravity="center"
         android:orientation="vertical"
-        android:visibility="visible">
+        android:visibility="visible"
+        android:contentDescription="loading">
 
         <com.airbnb.lottie.LottieAnimationView
             android:layout_width="150dp"
@@ -46,7 +49,8 @@
             app:lottie_autoPlay="true"
             app:lottie_colorFilter="@color/Theme_color"
             app:lottie_loop="true"
-            app:lottie_rawRes="@raw/loadingsquare" />
+            app:lottie_rawRes="@raw/loadingsquare"
+            android:contentDescription="lottie"/>
     </LinearLayout>
 
 </RelativeLayout>

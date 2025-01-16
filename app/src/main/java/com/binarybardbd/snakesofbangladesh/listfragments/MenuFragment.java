@@ -136,7 +136,7 @@ public class MenuFragment extends Fragment {
                 // Open email app with predefined email
                 Intent intent = new Intent(Intent.ACTION_SENDTO);
                 intent.setType("text/plain");
-                intent.putExtra(Intent.EXTRA_EMAIL, new String[]{"infosbd@binarybardbd.com"}); // Recipient
+                intent.putExtra(Intent.EXTRA_EMAIL, new String[]{"contact@binarybardbd.com"}); // Recipient
                 intent.putExtra(Intent.EXTRA_SUBJECT, "Default Subject");
 
                 try {
@@ -144,7 +144,7 @@ public class MenuFragment extends Fragment {
                 } catch (android.content.ActivityNotFoundException ex) {
                     // Handle the case where Gmail is not installed
                     Intent fallbackIntent = new Intent(Intent.ACTION_SENDTO);
-                    fallbackIntent.setData(Uri.parse("mailto:infosbd@binarybardbd.com"));
+                    fallbackIntent.setData(Uri.parse("mailto:contact@binarybardbd.com"));
                     startActivity(Intent.createChooser(fallbackIntent, "Send Email"));
                 }
                 dialog.dismiss();

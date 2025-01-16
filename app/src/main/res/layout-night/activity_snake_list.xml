@@ -24,6 +24,7 @@
             android:layout_gravity="center"
             android:src="@drawable/back"
             app:tint="@color/Theme_color"
+            android:contentDescription="Back"
             />
 
         <TextView
@@ -63,18 +64,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/tablayout"
-        android:layout_above="@+id/bannerAd"
         android:background="@color/Night_BG"
         />
-
-
-    <LinearLayout
-        android:id="@+id/bannerAd"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_alignParentBottom="true"
-        />
-
 
 </RelativeLayout>

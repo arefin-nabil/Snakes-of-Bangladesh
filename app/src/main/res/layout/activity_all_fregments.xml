@@ -23,6 +23,7 @@
             android:layout_height="27dp"
             android:layout_gravity="center"
             android:src="@drawable/back"
+            android:contentDescription="Back"
             />
 
         <TextView

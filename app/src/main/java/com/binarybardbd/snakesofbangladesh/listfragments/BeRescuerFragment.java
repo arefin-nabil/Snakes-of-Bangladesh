@@ -1,4 +1,4 @@
-package com.binarybardbd.snakesofbangladesh.allfragments;
+package com.binarybardbd.snakesofbangladesh.listfragments;
 
 import android.content.Context;
 import android.content.Intent;
@@ -32,6 +32,7 @@ import com.bdtopcoder.smartadmob.AdmobAd;
 import com.bdtopcoder.smartadmob.AdmobAdCallBack;
 import com.binarybardbd.snakesofbangladesh.MyAdmob;
 import com.binarybardbd.snakesofbangladesh.R;
+import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
 import com.bumptech.glide.Glide;
 
 import org.json.JSONArray;
@@ -47,6 +48,8 @@ public class BeRescuerFragment extends Fragment {
     LottieAnimationView lottieAnimationView;
     RecyclerView recyclerView;
     ArrayList<HashMap<String, String>> arrayList = new ArrayList<>();
+    private long lastAdShownTime = 0; // Initialize to 0 (no ad shown yet)
+    private static final long AD_INTERVAL = 300000; // 5 minute in milliseconds
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -182,23 +185,45 @@ public class BeRescuerFragment extends Fragment {
                     .into(holder.image);
 
             holder.seemorebtn.setOnClickListener(v -> {
-                new AdmobAd(getActivity(), new AdmobAdCallBack() {
-                    @Override
-                    public void onAdDismissed() {
-                        Intent intent = new Intent(context, AllFregmentsActivity.class);
-                        intent.putExtra("load_fragment", "RescuerRequestFragment");
-                        intent.putExtra("image", imageUrl);
-                        intent.putExtra("name", sname);
-                        intent.putExtra("poster", poster);
-                        intent.putExtra("detail", detail);
-                        intent.putExtra("regUrl", regUrl);
-                        intent.putExtra("fbpg", fbpg);
-                        intent.putExtra("fbgrp", fbgrp);
+                long currentTime = System.currentTimeMillis();
 
-                        context.startActivity(intent);
-                        ((AppCompatActivity) context).overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-                    }
-                }).showAdmobInterstitial(true);
+                // Check if 1 minute has passed since the last ad was shown
+                if (currentTime - lastAdShownTime >= AD_INTERVAL) {
+                    new AdmobAd(getActivity(), new AdmobAdCallBack() {
+                        @Override
+                        public void onAdDismissed() {
+
+                            lastAdShownTime = System.currentTimeMillis();
+
+                            Intent intent = new Intent(context, AllFregmentsActivity.class);
+                            intent.putExtra("load_fragment", "RescuerRequestFragment");
+                            intent.putExtra("image", imageUrl);
+                            intent.putExtra("name", sname);
+                            intent.putExtra("poster", poster);
+                            intent.putExtra("detail", detail);
+                            intent.putExtra("regUrl", regUrl);
+                            intent.putExtra("fbpg", fbpg);
+                            intent.putExtra("fbgrp", fbgrp);
+
+                            context.startActivity(intent);
+                            requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+                        }
+                    }).showAdmobInterstitial(true);
+                }else {
+                    Intent intent = new Intent(context, AllFregmentsActivity.class);
+                    intent.putExtra("load_fragment", "RescuerRequestFragment");
+                    intent.putExtra("image", imageUrl);
+                    intent.putExtra("name", sname);
+                    intent.putExtra("poster", poster);
+                    intent.putExtra("detail", detail);
+                    intent.putExtra("regUrl", regUrl);
+                    intent.putExtra("fbpg", fbpg);
+                    intent.putExtra("fbgrp", fbgrp);
+
+                    context.startActivity(intent);
+                    requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+                }
+
             });
 
             // Animation
