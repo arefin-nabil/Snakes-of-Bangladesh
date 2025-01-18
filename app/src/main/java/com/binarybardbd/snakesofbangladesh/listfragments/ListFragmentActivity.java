@@ -82,11 +82,6 @@ public class ListFragmentActivity extends AppCompatActivity {
             fragmentTransaction.replace(R.id.framelayout1, new ZelaHospListFragment());
         }
 
-        String fragmentToLoad6 = getIntent().getStringExtra("load_fragment");
-        if ("MenuFragment".equals(fragmentToLoad6)) {
-            fragmentTransaction.replace(R.id.framelayout1, new MenuFragment());
-        }
-
         String fragmentToLoad7 = getIntent().getStringExtra("load_fragment");
         if ("AboutAppFragment".equals(fragmentToLoad7)) {
             //menuFragment theke eikhane dtaa ana hoyse

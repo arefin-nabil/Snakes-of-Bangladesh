@@ -1,8 +1,17 @@
 package com.binarybardbd.snakesofbangladesh.homefragments;
 
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.Configuration;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -10,8 +19,13 @@ import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.OnBackPressedDispatcher;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.splashscreen.SplashScreen;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
@@ -19,15 +33,19 @@ import androidx.fragment.app.FragmentTransaction;
 import com.bdtopcoder.smartadmob.AdmobAd;
 import com.binarybardbd.snakesofbangladesh.R;
 import com.binarybardbd.snakesofbangladesh.listfragments.ListFragmentActivity;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
+import com.google.android.material.navigation.NavigationView;
 
 public class HomeActivity extends AppCompatActivity {
     BottomNavigationView bottomnav;
     long backPressedTime;
     Toast backPressedToast;
-    ImageView menu, aboutapp;
     TextView tooltitel;
+    NavigationView navigationid;
+    DrawerLayout drawerid;
+    MaterialToolbar Mtoolbarid;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,15 +61,28 @@ public class HomeActivity extends AppCompatActivity {
 
 
         bottomnav = findViewById(R.id.bottomnav);
-        menu = findViewById(R.id.menu);
-        aboutapp = findViewById(R.id.aboutapp);
         tooltitel = findViewById(R.id.tooltitel);
+        Mtoolbarid = findViewById(R.id.Mtoolbarid);
+        drawerid = findViewById(R.id.drawerid);
+        navigationid = findViewById(R.id.navigationid);
 
-        tooltitel.setOnClickListener(V->{
-            loadHomeFragment();
-            bottomnav.setSelectedItemId(R.id.home);
-            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
-        });
+
+        // Setup ActionBarDrawerToggle
+        setSupportActionBar(Mtoolbarid);
+        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
+                HomeActivity.this, drawerid, Mtoolbarid, R.string.open, R.string.close);
+        drawerid.addDrawerListener(toggle);
+        //built in menu icon
+        toggle.syncState();
+        boolean isDarkMode = (this.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        if (isDarkMode) {
+            toggle.getDrawerArrowDrawable().setColorFilter(getResources().getColor(android.R.color.white), PorterDuff.Mode.SRC_ATOP);
+        }else {
+            toggle.getDrawerArrowDrawable().setColorFilter(getResources().getColor(android.R.color.black), PorterDuff.Mode.SRC_ATOP);
+        }
+        //---------------------------------Toolbar Finish-----------------------------------
+
 
         //=================Home page=================
         if (savedInstanceState == null) {
@@ -59,19 +90,6 @@ public class HomeActivity extends AppCompatActivity {
         }
         //=================Home page=================
 
-        menu.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeActivity.this, ListFragmentActivity.class);
-            intent.putExtra("load_fragment", "MenuFragment");
-            startActivity(intent);
-            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
-        });
-
-        aboutapp.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeActivity.this, ListFragmentActivity.class);
-            intent.putExtra("load_fragment", "AboutAppFragment");
-            startActivity(intent);
-            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-        });
 
         //==================== Bottom Navigation =================
         bottomnav.setOnItemSelectedListener(new NavigationBarView.OnItemSelectedListener() {
@@ -114,43 +132,257 @@ public class HomeActivity extends AppCompatActivity {
         //==================== Bottom Navigation =================
 
 
+
+        //=========================== Navigation Drawer ===========================
+        navigationid.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
+            @Override
+            public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
+
+                FragmentManager fragmentManager = getSupportFragmentManager();
+                Fragment currentFragment = fragmentManager.findFragmentById(R.id.framelayout);
+                FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+
+                if (menuItem.getItemId() == R.id.home) {
+                    if (!(currentFragment instanceof HomeFragment)) {
+                        fragmentTransaction.replace(R.id.framelayout, new HomeFragment());
+                        fragmentTransaction.commit();
+                        // Update Bottom Navigation item
+                        bottomnav.setSelectedItemId(R.id.home);  // Select home item in bottom navigation
+                    }
+
+                }else if (menuItem.getItemId() == R.id.faquestion) {
+                    Intent intent = new Intent(HomeActivity.this, ListFragmentActivity.class);
+                    intent.putExtra("load_fragment", "RescuerListFragment");
+                    startActivity(intent);
+                    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+                }else if (menuItem.getItemId() == R.id.article) {
+                    Intent intent = new Intent(HomeActivity.this, ListFragmentActivity.class);
+                    intent.putExtra("load_fragment", "ArticleListFragment");
+                    startActivity(intent);
+                    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+                }else if (menuItem.getItemId() == R.id.shareapp) {
+                    shareapp();
+                }else if (menuItem.getItemId() == R.id.aboutus) {
+                    Intent intent = new Intent(HomeActivity.this, ListFragmentActivity.class);
+                    intent.putExtra("load_fragment", "AboutAppFragment");
+                    startActivity(intent);
+                    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+                }else if (menuItem.getItemId() == R.id.exitapp) {
+                    showExitDialog();
+                }else if (menuItem.getItemId() == R.id.contactus) {
+                    showContactUsDialog();
+                }else if (menuItem.getItemId() == R.id.privacypolicy) {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://snakesofbd.binarybardbd.com/privacy/"));
+                    startActivity(intent);
+                }else if (menuItem.getItemId() == R.id.wildlifeact) {
+                    showWildlifeActDialog();
+                }else if (menuItem.getItemId() == R.id.rateus){
+                    rateus();
+                }
+
+                // Close drawer after selection
+                drawerid.closeDrawer(GravityCompat.START);
+
+                return false;
+            }
+        });
+        //=========================== Navigation Drawer ===========================
+
+
         //---------- Back Button -----------
         OnBackPressedDispatcher onBackPressedDispatcher = getOnBackPressedDispatcher();
         onBackPressedDispatcher.addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.framelayout);
-                if (currentFragment instanceof HomeFragment) {
-                    if (backPressedTime + 2000 > System.currentTimeMillis()) {
-                        finish();
-                        return;
-                    } else {
-                        backPressedToast = Toast.makeText(HomeActivity.this, "Press again to exit", Toast.LENGTH_SHORT);
-                        backPressedToast.show();
-                    }
-                    backPressedTime = System.currentTimeMillis();
+
+                // Check if the navigation drawer is open
+                if (drawerid.isDrawerOpen(GravityCompat.START)) {
+                    // If the drawer is open, close it
+                    drawerid.closeDrawer(GravityCompat.START);
                 } else {
-                    BottomNavigationView bottomNavigationView = findViewById(R.id.bottomnav);
-                    bottomNavigationView.setSelectedItemId(R.id.home);
+                    // If the drawer is closed, handle back press logic
+                    Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.framelayout);
+
+                    if (currentFragment instanceof HomeFragment) {  // Ensure the fragment name starts with uppercase
+                        // If the user is already on the HomeFragment, show a Toast and exit on second back press
+                        if (backPressedTime + 2000 > System.currentTimeMillis()) {
+                            // Exit the app completely
+                            finish();  // This will close the activity
+                            return;
+                        } else {
+                            // Show Toast when back button is pressed the first time
+                            backPressedToast = Toast.makeText(HomeActivity.this, "Press again to exit", Toast.LENGTH_SHORT);
+                            backPressedToast.show();
+                        }
+
+                        backPressedTime = System.currentTimeMillis();
+                    } else {
+                        // Update the BottomNavigationView icon to reflect the HomeFragment selection
+                        BottomNavigationView bottomNavigationView = findViewById(R.id.bottomnav);
+                        bottomNavigationView.setSelectedItemId(R.id.home); // Use the ID of your home item in the BottomNavigationView
+                    }
                 }
+
             }
         });
         //---------- Back Button -----------
 
     }
 
+    //====================== Access about us from ToolBar Menu ========================
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        // Inflate the menu from the XML file
+        getMenuInflater().inflate(R.menu.toolmenu, menu);
+        return true;
+    }
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == R.id.applogo) {
+            Intent intent = new Intent(HomeActivity.this, ListFragmentActivity.class);
+            intent.putExtra("load_fragment", "AboutAppFragment");
+            startActivity(intent);
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+            return false;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+    //====================== Access about us from ToolBar Menu ========================
+
+
+
     //======================== call Home Fragment ========================
     private void loadHomeFragment() {
         FragmentManager fragmentManager = getSupportFragmentManager();
         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
 
-        // Ensure you use the correct class name with uppercase (HomeFragment)
         HomeFragment homeFragment = new HomeFragment();
 
-        // Replace the current fragment with HomeFragment
         fragmentTransaction.replace(R.id.framelayout, homeFragment);
-        fragmentTransaction.addToBackStack(null);  // Optionally add to back stack
+        fragmentTransaction.addToBackStack(null);
         fragmentTransaction.commit();
     }
     //======================== call Home Fragment ========================
+
+    private void shareapp(){
+        // The URL of your app on the Google Play Store
+        String appPackageName = this.getPackageName(); // This gets your app's package name dynamically
+        String appLink = "https://play.google.com/store/apps/details?id=" + appPackageName;
+
+        // Create an Intent to share the app
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("text/plain");
+        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "সাপ নিয়ে কৌতূহল? এক ক্লিকেই সব জানতে ডাউনলোড করুন!");
+        shareIntent.putExtra(Intent.EXTRA_TEXT, "সাপ নিয়ে কৌতূহল? এক ক্লিকেই সব জানতে ডাউনলোড করুন! " + appLink);
+
+        // Use the chooser to allow the user to choose their preferred app to share with
+        Intent chooser = Intent.createChooser(shareIntent, "Share app via");
+        startActivity(chooser);
+    }
+
+    private void showWildlifeActDialog() {
+        // Inflate the custom layout
+        LayoutInflater inflater = getLayoutInflater();
+        android.view.View customView = inflater.inflate(R.layout.wildlifeactdialog, null);
+
+        Button closebutton = customView.findViewById(R.id.closebutton);
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setView(customView);
+        AlertDialog dialog = builder.create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        }
+
+        // dialog btn workable
+        closebutton.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://snakesofbd.binarybardbd.com/bookpdf/WildlifeAct2012.pdf"));
+            startActivity(intent);
+            dialog.dismiss();
+
+        });
+
+        dialog.show();
+    }
+    //====================== contact us Alert Dialog ========================
+
+    private void showContactUsDialog() {
+        // Inflate the custom layout
+        LayoutInflater inflater = getLayoutInflater();
+        android.view.View customView = inflater.inflate(R.layout.contactusdialog, null);
+
+        AppCompatButton emailbutton = customView.findViewById(R.id.emailbutton);
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setView(customView);
+        AlertDialog dialog = builder.create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        }
+
+        // dialog btn workable
+        emailbutton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Open email app with predefined email
+                Intent intent = new Intent(Intent.ACTION_SENDTO);
+                intent.setType("text/plain");
+                intent.putExtra(Intent.EXTRA_EMAIL, new String[]{"contact@binarybardbd.com"}); // Recipient
+                intent.putExtra(Intent.EXTRA_SUBJECT, "Default Subject");
+
+                try {
+                    startActivity(intent);
+                } catch (android.content.ActivityNotFoundException ex) {
+                    // Handle the case where Gmail is not installed
+                    Intent fallbackIntent = new Intent(Intent.ACTION_SENDTO);
+                    fallbackIntent.setData(Uri.parse("mailto:contact@binarybardbd.com"));
+                    startActivity(Intent.createChooser(fallbackIntent, "Send Email"));
+                }
+                dialog.dismiss();
+            }
+        });
+
+        dialog.show();
+    }
+
+    private void rateus() {
+        String packageName = this.getPackageName(); // Get your app's package name dynamically
+        try {
+            // Direct link to the Play Store app
+            startActivity(new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("market://details?id=" + packageName)));
+        } catch (ActivityNotFoundException e) {
+            // Fallback to browser if Play Store app is unavailable
+            startActivity(new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/apps/details?id=" + packageName)));
+        }
+    }
+
+    private void showExitDialog() {
+        // Inflate the custom layout
+        LayoutInflater inflater = getLayoutInflater();
+        android.view.View customView = inflater.inflate(R.layout.exitdialog, null);
+
+        AppCompatButton dialogButtonYes = customView.findViewById(R.id.yesbtn);
+        AppCompatButton dialogButtonNo = customView.findViewById(R.id.nobtn);
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setView(customView);
+        AlertDialog dialog = builder.create();
+
+        // background transparent
+        dialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+
+        // dialog btn workable
+        dialogButtonYes.setOnClickListener(v -> finishAffinity());
+        dialogButtonNo.setOnClickListener(v -> dialog.dismiss());
+
+
+        dialog.show();
+    }
+
 }
