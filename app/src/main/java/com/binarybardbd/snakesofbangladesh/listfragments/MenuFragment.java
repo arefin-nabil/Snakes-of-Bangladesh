@@ -35,7 +35,7 @@ public class MenuFragment extends Fragment {
 
 
         aboutapp.setOnClickListener(V -> {
-            Intent intent = new Intent(getActivity(), SearchFragmentActivity.class);
+            Intent intent = new Intent(getActivity(), ListFragmentActivity.class);
             intent.putExtra("load_fragment", "AboutAppFragment");
             startActivity(intent);
             requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
@@ -102,7 +102,7 @@ public class MenuFragment extends Fragment {
 
         // dialog btn workable
         closebutton.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://files.binarybardbd.com/Snakesbd/pdf/WildlifeAct2012.pdf"));
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://snakesofbd.binarybardbd.com/bookpdf/WildlifeAct2012.pdf"));
             startActivity(intent);
             dialog.dismiss();
 

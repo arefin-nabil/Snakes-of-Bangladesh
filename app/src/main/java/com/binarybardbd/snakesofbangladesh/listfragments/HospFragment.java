@@ -24,14 +24,14 @@ public class HospFragment extends Fragment {
         zelasadar = view.findViewById(R.id.zelasadar);
 
         medicalcollage.setOnClickListener(v -> {
-            Intent intent = new Intent(requireActivity(), SearchFragmentActivity.class);
+            Intent intent = new Intent(requireActivity(), ListFragmentActivity.class);
             intent.putExtra("load_fragment", "MediHospListFragment");
             startActivity(intent);
             requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         });
 
         zelasadar.setOnClickListener(v -> {
-            Intent intent = new Intent(requireActivity(), SearchFragmentActivity.class);
+            Intent intent = new Intent(requireActivity(), ListFragmentActivity.class);
             intent.putExtra("load_fragment", "ZelaHospListFragment");
             startActivity(intent);
             requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);

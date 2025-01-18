@@ -6,7 +6,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".snakefragments.MidVenomFragment"
     android:background="@color/Day_BG"
-    android:orientation="vertical">
+    >
 
     <com.airbnb.lottie.LottieAnimationView
         android:id="@+id/lottieAnimationView"

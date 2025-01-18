@@ -18,7 +18,6 @@ import android.view.ViewGroup;
 import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.airbnb.lottie.LottieAnimationView;
@@ -29,7 +28,7 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.listfragments.SearchFragmentActivity;
+import com.binarybardbd.snakesofbangladesh.listfragments.ListFragmentActivity;
 import com.bumptech.glide.Glide;
 
 import org.json.JSONArray;
@@ -163,7 +162,7 @@ public class PosterFragment extends Fragment {
 
             // OnClick to view full image
             holder.image.setOnClickListener(v -> {
-                Intent intent = new Intent(context, SearchFragmentActivity.class);
+                Intent intent = new Intent(context, ListFragmentActivity.class);
                 intent.putExtra("load_fragment", "PhotoViewFragment");
                 intent.putExtra("image", imageUrl);
                 context.startActivity(intent);

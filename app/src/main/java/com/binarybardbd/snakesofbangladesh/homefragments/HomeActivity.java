@@ -18,7 +18,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.bdtopcoder.smartadmob.AdmobAd;
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.listfragments.SearchFragmentActivity;
+import com.binarybardbd.snakesofbangladesh.listfragments.ListFragmentActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 
@@ -60,14 +60,14 @@ public class HomeActivity extends AppCompatActivity {
         //=================Home page=================
 
         menu.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeActivity.this, SearchFragmentActivity.class);
+            Intent intent = new Intent(HomeActivity.this, ListFragmentActivity.class);
             intent.putExtra("load_fragment", "MenuFragment");
             startActivity(intent);
             overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
         });
 
         aboutapp.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeActivity.this, SearchFragmentActivity.class);
+            Intent intent = new Intent(HomeActivity.this, ListFragmentActivity.class);
             intent.putExtra("load_fragment", "AboutAppFragment");
             startActivity(intent);
             overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);

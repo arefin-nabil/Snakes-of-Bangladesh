@@ -16,10 +16,6 @@ import androidx.fragment.app.FragmentTransaction;
 import com.bdtopcoder.smartadmob.AdmobAd;
 import com.binarybardbd.snakesofbangladesh.MyAdmob;
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.listfragments.BeRescuerFragment;
-import com.binarybardbd.snakesofbangladesh.listfragments.EmergencyFragment;
-import com.binarybardbd.snakesofbangladesh.listfragments.HospFragment;
-import com.binarybardbd.snakesofbangladesh.listfragments.PhotoViewFragment;
 
 public class AllFregmentsActivity extends AppCompatActivity {
     FrameLayout frameLayout;
@@ -115,6 +111,11 @@ public class AllFregmentsActivity extends AppCompatActivity {
         String fragmentToLoad13 = getIntent().getStringExtra("load_fragment");
         if ("RescuerRequestFragment".equals(fragmentToLoad13)) {
             RescuerRequest();
+        }
+
+        String fragmentToLoad14 = getIntent().getStringExtra("load_fragment");
+        if ("BooksFragment".equals(fragmentToLoad14)) {
+            fragmentTransaction.replace(R.id.framelayout1, new BooksFragment());
         }
 
 

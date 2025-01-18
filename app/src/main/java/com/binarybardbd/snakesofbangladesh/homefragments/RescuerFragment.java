@@ -15,9 +15,8 @@ import android.widget.Toast;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.fragment.app.Fragment;
 
-import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.listfragments.SearchFragmentActivity;
+import com.binarybardbd.snakesofbangladesh.listfragments.ListFragmentActivity;
 
 
 public class RescuerFragment extends Fragment {
@@ -41,7 +40,7 @@ public class RescuerFragment extends Fragment {
         seemorebtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getActivity(), SearchFragmentActivity.class);
+                Intent intent = new Intent(getActivity(), ListFragmentActivity.class);
                 intent.putExtra("load_fragment", "RescuerListFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
@@ -53,7 +52,7 @@ public class RescuerFragment extends Fragment {
         reqrescuer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getActivity(), SearchFragmentActivity.class);
+                Intent intent = new Intent(getActivity(), ListFragmentActivity.class);
                 intent.putExtra("load_fragment", "BerescuerFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);

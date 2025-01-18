@@ -14,7 +14,7 @@ import androidx.fragment.app.Fragment;
 
 import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.listfragments.SearchFragmentActivity;
+import com.binarybardbd.snakesofbangladesh.listfragments.ListFragmentActivity;
 import com.binarybardbd.snakesofbangladesh.snakefragments.SnakeListActivity;
 
 import java.util.ArrayList;
@@ -50,7 +50,7 @@ public class HomeFragment extends Fragment {
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
             } else if (position == 5) {
-                Intent intent = new Intent(getActivity(), SearchFragmentActivity.class);
+                Intent intent = new Intent(getActivity(), ListFragmentActivity.class);
                 intent.putExtra("load_fragment", "HospFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
@@ -60,8 +60,13 @@ public class HomeFragment extends Fragment {
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
             } else if (position == 7) {
-                Intent intent = new Intent(getActivity(), SearchFragmentActivity.class);
+                Intent intent = new Intent(getActivity(), ListFragmentActivity.class);
                 intent.putExtra("load_fragment", "EmergencyFragment");
+                startActivity(intent);
+                requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+            } else if (position == 8) {
+                Intent intent = new Intent(getActivity(), AllFregmentsActivity.class);
+                intent.putExtra("load_fragment", "BooksFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
             }
@@ -111,6 +116,11 @@ public class HomeFragment extends Fragment {
         hashMap = new HashMap<>();
         hashMap.put("titel", "জাতীয় জরুরী নাম্বার সমূহ");
         hashMap.put("image", R.drawable.emergency);
+        arrayList.add(hashMap);
+
+        hashMap = new HashMap<>();
+        hashMap.put("titel", "প্রকাশনা");
+        hashMap.put("image", R.drawable.books);
         arrayList.add(hashMap);
     }
 

@@ -15,7 +15,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.binarybardbd.snakesofbangladesh.R;
 
-public class SearchFragmentActivity extends AppCompatActivity {
+public class ListFragmentActivity extends AppCompatActivity {
     FrameLayout frameLayout;
     ImageView backbtn;
     TextView tooltitel;
@@ -152,6 +152,7 @@ public class SearchFragmentActivity extends AppCompatActivity {
             //home fragment theke dat aeikhane ashche
             fragmentTransaction.replace(R.id.framelayout1, new HospFragment());
         }
+
 
 
     }

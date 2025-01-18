@@ -15,7 +15,7 @@ import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.listfragments.SearchFragmentActivity;
+import com.binarybardbd.snakesofbangladesh.listfragments.ListFragmentActivity;
 
 public class QnaFragment extends Fragment {
     private AppCompatButton seemorebtn;
@@ -56,7 +56,7 @@ public class QnaFragment extends Fragment {
 
         // See more button functionality
         seemorebtn.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), SearchFragmentActivity.class);
+            Intent intent = new Intent(getActivity(), ListFragmentActivity.class);
             intent.putExtra("load_fragment", "QnaListFragment");
             startActivity(intent);
             requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
