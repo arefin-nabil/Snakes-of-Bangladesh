@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "790163971389",
+    "project_id": "snakes-of-bangladesh",
+    "storage_bucket": "snakes-of-bangladesh.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:790163971389:android:845ca81aa53d9d9056f954",
+        "android_client_info": {
+          "package_name": "com.binarybardbd.snakesofbangladesh"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCBW62k5RvkCm41zlkE2MKizFsscjf-66A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

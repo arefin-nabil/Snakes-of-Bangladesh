@@ -1,11 +1,14 @@
 package com.binarybardbd.snakesofbangladesh.homefragments;
 
+import android.Manifest;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -18,11 +21,14 @@ import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.OnBackPressedDispatcher;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatButton;
+import androidx.core.content.ContextCompat;
 import androidx.core.splashscreen.SplashScreen;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -49,10 +55,11 @@ public class HomeActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
+        SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
+        askNotificationPermission();
 
 
         AdmobAd admobAd = new AdmobAd(this);
@@ -178,6 +185,8 @@ public class HomeActivity extends AppCompatActivity {
                     showWildlifeActDialog();
                 }else if (menuItem.getItemId() == R.id.rateus){
                     rateus();
+                }else if (menuItem.getItemId() == R.id.updatenow){
+                    rateus();
                 }
 
                 // Close drawer after selection
@@ -250,9 +259,6 @@ public class HomeActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
     //====================== Access about us from ToolBar Menu ========================
-
-
-
     //======================== call Home Fragment ========================
     private void loadHomeFragment() {
         FragmentManager fragmentManager = getSupportFragmentManager();
@@ -383,6 +389,61 @@ public class HomeActivity extends AppCompatActivity {
 
 
         dialog.show();
+    }
+
+    // Declare the launcher at the top of your Activity/Fragment:
+    private final ActivityResultLauncher<String> requestPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                if (isGranted) {
+                    // FCM SDK (and your app) can post notifications.
+                } else {
+                    // TODO: Inform user that that your app will not show notifications.
+                }
+            });
+
+    private void askNotificationPermission() {
+        // This is only necessary for API level >= 33 (TIRAMISU)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
+                    PackageManager.PERMISSION_GRANTED) {
+
+            } else if (shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) {
+
+                LayoutInflater inflater = getLayoutInflater();
+                android.view.View customView = inflater.inflate(R.layout.exitdialog, null);
+
+                TextView dialog_message = customView.findViewById(R.id.dialog_message);
+
+                dialog_message.setText("নতুন আর্টিকেলের আপডেট পেতে নোটিফিকেশন চালু করুন!");
+
+                AppCompatButton dialogButtonYes = customView.findViewById(R.id.yesbtn);
+                AppCompatButton dialogButtonNo = customView.findViewById(R.id.nobtn);
+
+                dialogButtonYes.setText("চালু");
+                dialogButtonNo.setText("বন্ধ");
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
+                builder.setView(customView);
+                AlertDialog dialog = builder.create();
+
+                // background transparent
+                dialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+
+                // dialog btn workable
+                dialogButtonYes.setOnClickListener(v -> {
+                    requestPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS);
+                    dialog.dismiss();
+                });
+                dialogButtonNo.setOnClickListener(v -> dialog.dismiss());
+
+
+                dialog.show();
+
+            } else {
+
+                requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+            }
+        }
     }
 
 }

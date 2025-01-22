@@ -86,6 +86,7 @@
         app:headerLayout="@layout/navheader"
         app:menu="@menu/drawermenu"
         android:background="@color/Day_BG"
+        android:scrollbars="none"
         />
 
 

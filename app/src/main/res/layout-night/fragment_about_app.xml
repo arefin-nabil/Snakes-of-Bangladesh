@@ -192,6 +192,20 @@
                 android:textSize="@dimen/_15ssp"
                 android:textStyle="bold" />
 
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:justificationMode="inter_word"
+                android:lineSpacingExtra="4dp"
+                android:padding="16dp"
+                android:paddingTop="16dp"
+                android:text="বর্তমান অ্যাপ ভার্সন: ১.১.২"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_10ssp"
+                tools:ignore="HardcodedText" />
+
         </LinearLayout>
 
     </ScrollView>

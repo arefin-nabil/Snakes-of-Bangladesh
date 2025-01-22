@@ -200,7 +200,7 @@ public class SnakebiteFragment extends Fragment {
             });
 
             //item er animation control
-            holder.itemView.setAnimation(AnimationUtils.loadAnimation(context, android.R.anim.slide_in_left));
+            holder.itemView.setAnimation(null);
         }
 
         @Override
