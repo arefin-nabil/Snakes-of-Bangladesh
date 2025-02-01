@@ -192,17 +192,17 @@ public class ZelaHospListFragment extends Fragment {
                 Intent dialIntent = new Intent(Intent.ACTION_DIAL);
                 dialIntent.setData(Uri.parse(phoneNumber));
 
-                if (dialIntent.resolveActivity(context.getPackageManager()) != null) {
-                    // Start the dialer app
-                    context.startActivity(dialIntent);
-                } else {
-                    // No dialer app found, copy the number to the clipboard
-                    ClipboardManager clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
-                    ClipData clip = ClipData.newPlainText("phone number", number); // Only the number, not "tel:"
-                    clipboard.setPrimaryClip(clip);
+                // Show chooser for dialer apps
+                Intent chooser = Intent.createChooser(dialIntent, "Choose a dialer");
 
-                    // Show a toast to notify the user
-                    Toast.makeText(context, "No dialer app found. Number copied to clipboard.", Toast.LENGTH_LONG).show();
+                if (dialIntent.resolveActivity(getActivity().getPackageManager()) != null) {
+                    startActivity(chooser);
+                } else {
+                    // Copy to clipboard if no dialer apps exist
+                    ClipboardManager clipboard = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
+                    ClipData clip = ClipData.newPlainText("phone number", number);
+                    clipboard.setPrimaryClip(clip);
+                    Toast.makeText(getContext(), "No dialer app found. Number copied to clipboard.", Toast.LENGTH_LONG).show();
                 }
             });
 

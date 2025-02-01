@@ -7,7 +7,7 @@
     android:layout_gravity="center"
     android:gravity="center"
     android:padding="@dimen/_10sdp"
-    android:background="@drawable/three_color"
+    android:background="@drawable/rescueritembg"
     >
 
     <ImageView

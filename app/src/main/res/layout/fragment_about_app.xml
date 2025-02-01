@@ -200,7 +200,7 @@
                 android:lineSpacingExtra="4dp"
                 android:padding="16dp"
                 android:paddingTop="16dp"
-                android:text="বর্তমান অ্যাপ ভার্সন: ১.১.২"
+                android:text="বর্তমান অ্যাপ ভার্সন: ১.১.৩"
                 android:textColor="@android:color/black"
                 android:textSize="@dimen/_10ssp"
                 tools:ignore="HardcodedText" />

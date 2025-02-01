@@ -68,18 +68,24 @@ public class RescuerFragment extends Fragment {
         return view;
     }
     private void callNumber(String number) {
+
         String phoneNumber = "tel:" + number;
         Intent dialIntent = new Intent(Intent.ACTION_DIAL);
         dialIntent.setData(Uri.parse(phoneNumber));
 
+        // Show chooser for dialer apps
+        Intent chooser = Intent.createChooser(dialIntent, "Choose a dialer");
+
         if (dialIntent.resolveActivity(getActivity().getPackageManager()) != null) {
-            startActivity(dialIntent);
+            startActivity(chooser);
         } else {
+            // Copy to clipboard if no dialer apps exist
             ClipboardManager clipboard = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
             ClipData clip = ClipData.newPlainText("phone number", number);
             clipboard.setPrimaryClip(clip);
             Toast.makeText(getContext(), "No dialer app found. Number copied to clipboard.", Toast.LENGTH_LONG).show();
         }
+
     }
 
 }

@@ -3,12 +3,15 @@ package com.binarybardbd.snakesofbangladesh.listfragments;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.SearchView;
+import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -32,6 +35,7 @@ import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
 import com.binarybardbd.snakesofbangladesh.R;
 import com.bumptech.glide.Glide;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -48,6 +52,7 @@ public class RescuerListFragment extends Fragment {
     ArrayList<HashMap<String, String>> arrayList = new ArrayList<>();
     HashMap<String, String> hashMap;
     LottieAnimationView lottieAnimationView;
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -65,6 +70,7 @@ public class RescuerListFragment extends Fragment {
                 // Optional: Handle the query submission
                 return false;
             }
+
             @Override
             public boolean onQueryTextChange(String newText) {
                 // Filter the RecyclerView data based on the text input in the SearchView
@@ -91,7 +97,7 @@ public class RescuerListFragment extends Fragment {
 
                         try {
 
-                            for (int x=0; x<jsonArray.length(); x++){
+                            for (int x = 0; x < jsonArray.length(); x++) {
 
                                 loadinglottie.setVisibility(View.GONE);
                                 searchview.setVisibility(View.VISIBLE);
@@ -104,12 +110,14 @@ public class RescuerListFragment extends Fragment {
                                 String number = jsnarray.getString("number");
                                 String location = jsnarray.getString("location");
                                 String profileimg = jsnarray.getString("profileimg");
+                                String note = jsnarray.getString("note");
 
-                                hashMap=new HashMap<>();
-                                hashMap.put("name",name);
-                                hashMap.put("number",number);
-                                hashMap.put("location",location);
-                                hashMap.put("profileimg",profileimg);
+                                hashMap = new HashMap<>();
+                                hashMap.put("name", name);
+                                hashMap.put("number", number);
+                                hashMap.put("location", location);
+                                hashMap.put("profileimg", profileimg);
+                                hashMap.put("note", note);
                                 arrayList.add(hashMap);
 
                                 myAdapter adapter = new myAdapter(getContext(), arrayList);
@@ -157,6 +165,7 @@ public class RescuerListFragment extends Fragment {
             ImageView rescuerprofileimg;
             TextView name, number, location;
             LinearLayout callicon;
+            CardView carditem;
 
             public myViewholder(@NonNull View itemView) {
                 super(itemView);
@@ -165,6 +174,7 @@ public class RescuerListFragment extends Fragment {
                 number = itemView.findViewById(R.id.number);
                 callicon = itemView.findViewById(R.id.callicon);
                 location = itemView.findViewById(R.id.location);
+                carditem = itemView.findViewById(R.id.carditem);
             }
         }
 
@@ -184,6 +194,7 @@ public class RescuerListFragment extends Fragment {
             String number = hashMap.get("number");
             String location = hashMap.get("location");
             String imgeurl = hashMap.get("profileimg");
+            String note = hashMap.get("note");
 
             // Load profile image using Glide
             Glide.with(context)
@@ -199,27 +210,72 @@ public class RescuerListFragment extends Fragment {
             holder.location.setText(location);
 
             // Set click listener for call icon
-            holder.callicon.setOnClickListener(v -> {
-                String phoneNumber = "tel:" + number;
-                Intent dialIntent = new Intent(Intent.ACTION_DIAL);
-                dialIntent.setData(Uri.parse(phoneNumber));
+            holder.callicon.setOnClickListener(v -> callnum(number));
 
-                if (dialIntent.resolveActivity(context.getPackageManager()) != null) {
-                    // Start the dialer app
-                    context.startActivity(dialIntent);
+            holder.carditem.setOnClickListener(V -> {
+                BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(getContext());
+                View view1 = LayoutInflater.from(getContext()).inflate(R.layout.bottomsheet, null);
+                bottomSheetDialog.setContentView(view1);
+                bottomSheetDialog.show();
+
+                ImageView rescuerprofileimg = view1.findViewById(R.id.rescuerprofileimg);
+                TextView bname = view1.findViewById(R.id.bname);
+                TextView bnumber = view1.findViewById(R.id.bnumber);
+                TextView blocation = view1.findViewById(R.id.blocation);
+                TextView bnote = view1.findViewById(R.id.bnote);
+                AppCompatButton callbtn = view1.findViewById(R.id.callbtn);
+
+
+                Glide.with(getContext())
+                        .load(imgeurl)
+                        .fitCenter()
+                        .placeholder(R.drawable.loadingimg)
+                        .into(rescuerprofileimg);
+
+                bname.setText(name);
+                bnumber.setText(number);
+                blocation.setText(location);
+
+                if (note.isEmpty()) {
+                    bnote.setVisibility(View.GONE);
                 } else {
-                    // No dialer app found, copy the number to the clipboard
-                    ClipboardManager clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
-                    ClipData clip = ClipData.newPlainText("phone number", number); // Only the number, not "tel:"
-                    clipboard.setPrimaryClip(clip);
+                    bnote.setText(note);
+                    bnote.setVisibility(View.VISIBLE);
 
-                    // Show a toast to notify the user
-                    Toast.makeText(context, "No dialer app found. Number copied to clipboard.", Toast.LENGTH_LONG).show();
                 }
+
+
+                callbtn.setOnClickListener(v -> {
+                    callnum(number);
+                    bottomSheetDialog.dismiss();
+                });
+
             });
+
 
             // Animate item view
             holder.itemView.startAnimation(AnimationUtils.loadAnimation(context, android.R.anim.slide_in_left));
+        }
+
+        private void callnum(String number) {
+
+            String phoneNumber = "tel:" + number;
+            Intent dialIntent = new Intent(Intent.ACTION_DIAL);
+            dialIntent.setData(Uri.parse(phoneNumber));
+
+            // Show chooser for dialer apps
+            Intent chooser = Intent.createChooser(dialIntent, "Choose a dialer");
+
+            if (dialIntent.resolveActivity(getActivity().getPackageManager()) != null) {
+                startActivity(chooser);
+            } else {
+                // Copy to clipboard if no dialer apps exist
+                ClipboardManager clipboard = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
+                ClipData clip = ClipData.newPlainText("phone number", number);
+                clipboard.setPrimaryClip(clip);
+                Toast.makeText(getContext(), "No dialer app found. Number copied to clipboard.", Toast.LENGTH_LONG).show();
+            }
+
         }
 
         @Override

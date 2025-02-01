@@ -36,7 +36,7 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/three_color2"
+                    android:background="@drawable/emergencynumbg"
                     android:orientation="vertical"
                     android:padding="@dimen/_8sdp">
 
@@ -170,7 +170,7 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/three_color2"
+                    android:background="@drawable/emergencynumbg"
                     android:orientation="vertical"
                     android:padding="@dimen/_8sdp">
 
@@ -304,7 +304,7 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/three_color2"
+                    android:background="@drawable/emergencynumbg"
                     android:orientation="vertical"
                     android:padding="@dimen/_8sdp">
 
@@ -438,7 +438,7 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/three_color2"
+                    android:background="@drawable/emergencynumbg"
                     android:orientation="vertical"
                     android:padding="@dimen/_8sdp">
 
@@ -572,7 +572,7 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/three_color2"
+                    android:background="@drawable/emergencynumbg"
                     android:orientation="vertical"
                     android:padding="@dimen/_8sdp">
 
