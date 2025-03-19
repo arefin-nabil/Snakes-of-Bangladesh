@@ -15,7 +15,6 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
-import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -38,6 +37,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.bdtopcoder.smartadmob.AdmobAd;
 import com.binarybardbd.snakesofbangladesh.R;
+import com.binarybardbd.snakesofbangladesh.rescuer.RescuerID;
 import com.binarybardbd.snakesofbangladesh.listfragments.ListFragmentActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -187,6 +187,11 @@ public class HomeActivity extends AppCompatActivity {
                     rateus();
                 }else if (menuItem.getItemId() == R.id.updatenow){
                     rateus();
+                }else if (menuItem.getItemId() == R.id.resquerid){
+                    Intent intent = new Intent(HomeActivity.this, RescuerID.class);
+                    intent.putExtra("load_fragment", "loginfragment");
+                    startActivity(intent);
+                    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
                 }
 
                 // Close drawer after selection

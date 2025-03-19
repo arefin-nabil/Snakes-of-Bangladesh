@@ -1,6 +1,8 @@
 <resources>
-    <string name="app_name">Snakes of Bangladesh</string>
+    <string name="app_name">সাপ ও সর্পদংশনে সচেতনতা</string>
     <string name="open">Open</string>
     <string name="close">Close</string>
     <string name="tooltitle">সাপে কামড়ালে ওঝা নয়, সরকারি হাসপাতালে চিকিৎসা হয়।</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

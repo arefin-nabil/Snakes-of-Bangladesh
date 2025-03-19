@@ -16,14 +16,20 @@
             android:title="রেসকিউয়ার লিস্ট" />
 
         <item
-            android:id="@+id/article"
-            android:icon="@drawable/article"
-            android:title="বিশেষ নিবন্ধ"
-            />
-        <item
             android:id="@+id/wildlifeact"
             android:icon="@drawable/wildlifeact"
             android:title="বণ্যপ্রাণী আইন" />
+
+    </group>
+
+    <group
+        android:id="@+id/group"
+        android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/resquerid"
+            android:icon="@drawable/rescuerlist"
+            android:title="রেসকিউয়ার লগইন" />
 
     </group>
 
