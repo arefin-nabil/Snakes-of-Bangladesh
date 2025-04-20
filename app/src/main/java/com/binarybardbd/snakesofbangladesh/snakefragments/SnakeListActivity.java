@@ -10,8 +10,6 @@ import androidx.activity.OnBackPressedDispatcher;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager2.widget.ViewPager2;
 
-import com.bdtopcoder.smartadmob.AdmobAd;
-import com.binarybardbd.snakesofbangladesh.MyAdmob;
 import com.binarybardbd.snakesofbangladesh.R;
 import com.binarybardbd.snakesofbangladesh.adapter.TabLayoutAdapter;
 import com.binarybardbd.snakesofbangladesh.models.TabModel;

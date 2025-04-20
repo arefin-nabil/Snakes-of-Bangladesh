@@ -14,6 +14,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.binarybardbd.snakesofbangladesh.R;
+import com.binarybardbd.snakesofbangladesh.homefragments.WebFragment;
 
 public class ListFragmentActivity extends AppCompatActivity {
     FrameLayout frameLayout;
@@ -144,8 +145,14 @@ public class ListFragmentActivity extends AppCompatActivity {
 
         String fragmentToLoad12 = getIntent().getStringExtra("load_fragment");
         if ("HospFragment".equals(fragmentToLoad12)) {
-            //home fragment theke dat aeikhane ashche
+            //home fragment theke data aeikhane ashche
             fragmentTransaction.replace(R.id.framelayout1, new HospFragment());
+        }
+
+        String fragmentToLoad13 = getIntent().getStringExtra("load_fragment");
+        if ("WebFragment".equals(fragmentToLoad13)) {
+            //home fragment theke data aeikhane ashche
+            fragmentTransaction.replace(R.id.framelayout1, new WebFragment());
         }
 
 

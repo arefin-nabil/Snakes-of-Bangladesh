@@ -1,7 +1,5 @@
 package com.binarybardbd.snakesofbangladesh.adapter;
 
-import static android.app.PendingIntent.getActivity;
-
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;

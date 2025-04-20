@@ -25,7 +25,7 @@
             android:layout_height="wrap_content"
             android:padding="@dimen/_8sdp"
             android:orientation="vertical"
-            android:background="@color/Day_BG"
+            android:background="@drawable/rescueritembg"
             >
             <RelativeLayout
                 android:layout_width="match_parent"

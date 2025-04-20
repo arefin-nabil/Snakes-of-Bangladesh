@@ -43,7 +43,7 @@
                         android:layout_height="match_parent"
                         android:orientation="vertical"
                         android:gravity="center"
-                        android:background="#E0F5FAFF">
+                        android:background="@drawable/articleitembg">
 
                         <!-- ImageView with aspect ratio to keep it responsive -->
                         <ImageView
@@ -108,7 +108,7 @@
                         android:layout_height="match_parent"
                         android:orientation="vertical"
                         android:gravity="center"
-                        android:background="#E0F5FAFF"
+                        android:background="@drawable/articleitembg"
                         >
 
                         <!-- ImageView with aspect ratio to keep it responsive -->

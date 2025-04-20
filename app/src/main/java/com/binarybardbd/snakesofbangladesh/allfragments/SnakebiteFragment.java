@@ -4,23 +4,21 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Bundle;
-
-import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import android.util.Log;
 import android.util.SparseBooleanArray;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
 import com.android.volley.Request;
@@ -30,8 +28,6 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.listfragments.QnaListFragment;
-import com.bumptech.glide.Glide;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -39,7 +35,6 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 public class SnakebiteFragment extends Fragment {
     LinearLayout loadinglottie;
@@ -59,7 +54,7 @@ public class SnakebiteFragment extends Fragment {
 
 
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-        recyclerView.setAdapter(new SnakebiteFragment.myAdapter(getContext(), arrayList));
+        recyclerView.setAdapter(new myAdapter(getContext(), arrayList));
 
         loadinglottie.setVisibility(View.VISIBLE);
 
@@ -90,7 +85,7 @@ public class SnakebiteFragment extends Fragment {
                                 hashMap.put("author",author);
                                 arrayList.add(hashMap);
 
-                                SnakebiteFragment.myAdapter adapter = new SnakebiteFragment.myAdapter(getContext(), arrayList);
+                                myAdapter adapter = new myAdapter(getContext(), arrayList);
                                 recyclerView.setAdapter(adapter);
                                 recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
@@ -120,7 +115,7 @@ public class SnakebiteFragment extends Fragment {
 
 
     //=============== Adapter Class created for recyclerview STARTS here================================
-    private class myAdapter extends RecyclerView.Adapter<SnakebiteFragment.myAdapter.myViewholder> {
+    private class myAdapter extends RecyclerView.Adapter<myAdapter.myViewholder> {
         private Context context;
         private ArrayList<HashMap<String, String>> arrayList;
         public myAdapter(Context context, ArrayList<HashMap<String, String>> arrayList) {
@@ -149,14 +144,14 @@ public class SnakebiteFragment extends Fragment {
 
         @NonNull
         @Override
-        public SnakebiteFragment.myAdapter.myViewholder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        public myViewholder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             LayoutInflater inflater = LayoutInflater.from(parent.getContext());
             View myView = inflater.inflate(R.layout.qnaitems, parent, false);
-            return new SnakebiteFragment.myAdapter.myViewholder(myView);
+            return new myViewholder(myView);
         }
 
         @Override
-        public void onBindViewHolder(@NonNull SnakebiteFragment.myAdapter.myViewholder holder, int position) {
+        public void onBindViewHolder(@NonNull myViewholder holder, int position) {
 
             HashMap<String, String> hashMap = arrayList.get(position);
             String question = hashMap.get("question");

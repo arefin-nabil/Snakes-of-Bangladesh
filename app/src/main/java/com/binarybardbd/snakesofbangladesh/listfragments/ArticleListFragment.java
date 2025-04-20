@@ -3,14 +3,6 @@ package com.binarybardbd.snakesofbangladesh.listfragments;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-
-import androidx.annotation.NonNull;
-import androidx.appcompat.widget.SearchView;
-import androidx.cardview.widget.CardView;
-import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -20,6 +12,13 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.widget.SearchView;
+import androidx.cardview.widget.CardView;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
 import com.android.volley.Request;
@@ -202,14 +201,14 @@ public class ArticleListFragment extends Fragment {
 
         @NonNull
         @Override
-        public myAdapter.myViewholder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        public myViewholder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             LayoutInflater inflater = LayoutInflater.from(parent.getContext());
             View myView = inflater.inflate(R.layout.articleitems, parent, false);
-            return new myAdapter.myViewholder(myView);
+            return new myViewholder(myView);
         }
 
         @Override
-        public void onBindViewHolder(@NonNull myAdapter.myViewholder holder, int position) {
+        public void onBindViewHolder(@NonNull myViewholder holder, int position) {
             HashMap<String, String> hashMap = filteredList.get(position);
 
             String coverimg = hashMap.get("coverimg");

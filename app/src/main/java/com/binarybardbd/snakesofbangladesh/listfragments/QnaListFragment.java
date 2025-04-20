@@ -4,13 +4,6 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Bundle;
-
-import androidx.annotation.NonNull;
-import androidx.appcompat.widget.SearchView;
-import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import android.util.Log;
 import android.util.SparseBooleanArray;
 import android.view.LayoutInflater;
@@ -21,6 +14,12 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.widget.SearchView;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
 import com.android.volley.Request;
@@ -68,14 +67,14 @@ public class QnaListFragment extends Fragment {
             public boolean onQueryTextChange(String newText) {
                 // Filter the RecyclerView data based on the text input in the SearchView
 
-                QnaListFragment.myAdapter adapter = (QnaListFragment.myAdapter) recyclerView.getAdapter();
+                myAdapter adapter = (myAdapter) recyclerView.getAdapter();
                 adapter.filter(newText);// Call filter method of the adapter
                 return false;
             }
         });
 
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-        recyclerView.setAdapter(new QnaListFragment.myAdapter(getContext(), arrayList));
+        recyclerView.setAdapter(new myAdapter(getContext(), arrayList));
 
         loadinglottie.setVisibility(View.VISIBLE);
         searchview.setVisibility(View.GONE);
@@ -169,14 +168,14 @@ public class QnaListFragment extends Fragment {
 
         @NonNull
         @Override
-        public myAdapter.myViewholder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        public myViewholder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             LayoutInflater inflater = LayoutInflater.from(parent.getContext());
             View myView = inflater.inflate(R.layout.qnaitems, parent, false);
-            return new myAdapter.myViewholder(myView);
+            return new myViewholder(myView);
         }
 
         @Override
-        public void onBindViewHolder(@NonNull myAdapter.myViewholder holder, int position) {
+        public void onBindViewHolder(@NonNull myViewholder holder, int position) {
             HashMap<String, String> hashMap = filteredList.get(position);
 
             String question = hashMap.get("question");

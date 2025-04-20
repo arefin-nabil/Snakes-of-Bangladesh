@@ -2,7 +2,7 @@
 <resources>
 
     <style name="AppTheme" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/Day_BG</item>
+        <item name="windowSplashScreenBackground">@color/white</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splashlogo</item>
         <item name="postSplashScreenTheme">@style/Theme.SnakesOfBangladesh</item>
         <item name="windowSplashScreenAnimationDuration">2000</item>

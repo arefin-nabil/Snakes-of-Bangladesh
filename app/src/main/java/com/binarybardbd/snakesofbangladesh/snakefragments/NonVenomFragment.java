@@ -1,7 +1,5 @@
 package com.binarybardbd.snakesofbangladesh.snakefragments;
 
-import static android.content.Intent.getIntent;
-
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
@@ -32,7 +30,6 @@ import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
 import com.binarybardbd.snakesofbangladesh.R;
 import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
-
 import com.bumptech.glide.Glide;
 
 import org.json.JSONArray;
@@ -74,7 +71,7 @@ public class NonVenomFragment extends Fragment {
             public boolean onQueryTextChange(String newText) {
                 // Filter the RecyclerView data based on the text input in the SearchView
 
-                NonVenomFragment.myAdapter adapter = (NonVenomFragment.myAdapter) recyclerView.getAdapter();
+                myAdapter adapter = (myAdapter) recyclerView.getAdapter();
                 adapter.filter(newText);// Call filter method of the adapter
                 return false;
             }
@@ -82,7 +79,7 @@ public class NonVenomFragment extends Fragment {
 
 
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-        recyclerView.setAdapter(new NonVenomFragment.myAdapter(getContext(), arrayList));
+        recyclerView.setAdapter(new myAdapter(getContext(), arrayList));
 
         loadinglottie.setVisibility(View.VISIBLE);
         searchview.setVisibility(View.GONE);
@@ -125,7 +122,7 @@ public class NonVenomFragment extends Fragment {
                                 hashMap.put("image3", image3);
                                 arrayList.add(hashMap);
 
-                                NonVenomFragment.myAdapter adapter = new NonVenomFragment.myAdapter(getContext(), arrayList);
+                                myAdapter adapter = new myAdapter(getContext(), arrayList);
                                 recyclerView.setAdapter(adapter);
                                 recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 

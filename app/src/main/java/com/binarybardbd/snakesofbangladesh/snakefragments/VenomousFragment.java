@@ -16,7 +16,6 @@ import com.binarybardbd.snakesofbangladesh.R;
 import com.binarybardbd.snakesofbangladesh.adapter.DataFetch;
 import com.binarybardbd.snakesofbangladesh.adapter.SnakeAdapter;
 
-
 import java.util.ArrayList;
 import java.util.HashMap;
 

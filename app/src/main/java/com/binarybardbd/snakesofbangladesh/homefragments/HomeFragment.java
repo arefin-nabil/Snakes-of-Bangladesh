@@ -12,9 +12,8 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
-import com.binarybardbd.snakesofbangladesh.rescuer.RescuerID;
-import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
 import com.binarybardbd.snakesofbangladesh.R;
+import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
 import com.binarybardbd.snakesofbangladesh.listfragments.ListFragmentActivity;
 import com.binarybardbd.snakesofbangladesh.snakefragments.SnakeListActivity;
 
@@ -68,11 +67,6 @@ public class HomeFragment extends Fragment {
             } else if (position == 8) {
                 Intent intent = new Intent(getActivity(), AllFregmentsActivity.class);
                 intent.putExtra("load_fragment", "BooksFragment");
-                startActivity(intent);
-                requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-            } else if (position == 9) {
-                Intent intent = new Intent(getActivity(), RescuerID.class);
-                intent.putExtra("load_fragment", "loginfragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
             }
@@ -129,10 +123,6 @@ public class HomeFragment extends Fragment {
         hashMap.put("image", R.drawable.books);
         arrayList.add(hashMap);
 
-        hashMap = new HashMap<>();
-        hashMap.put("titel", "রেসিউয়ার লগইন");
-        hashMap.put("image", R.drawable.books);
-        arrayList.add(hashMap);
     }
 
     //========================= hashmap data created for recyclerview ENDS here ================================

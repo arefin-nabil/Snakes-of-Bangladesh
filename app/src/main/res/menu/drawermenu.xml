@@ -23,17 +23,6 @@
     </group>
 
     <group
-        android:id="@+id/group"
-        android:checkableBehavior="single">
-
-        <item
-            android:id="@+id/resquerid"
-            android:icon="@drawable/rescuerlist"
-            android:title="রেসকিউয়ার লগইন" />
-
-    </group>
-
-    <group
         android:id="@+id/group2"
         android:checkableBehavior="single">
 

@@ -37,7 +37,6 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.bdtopcoder.smartadmob.AdmobAd;
 import com.binarybardbd.snakesofbangladesh.R;
-import com.binarybardbd.snakesofbangladesh.rescuer.RescuerID;
 import com.binarybardbd.snakesofbangladesh.listfragments.ListFragmentActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -179,19 +178,16 @@ public class HomeActivity extends AppCompatActivity {
                 }else if (menuItem.getItemId() == R.id.contactus) {
                     showContactUsDialog();
                 }else if (menuItem.getItemId() == R.id.privacypolicy) {
-                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://snakesofbd.binarybardbd.com/privacy/"));
+                    Intent intent = new Intent(HomeActivity.this, ListFragmentActivity.class);
+                    intent.putExtra("load_fragment", "WebFragment");
                     startActivity(intent);
+                    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
                 }else if (menuItem.getItemId() == R.id.wildlifeact) {
                     showWildlifeActDialog();
                 }else if (menuItem.getItemId() == R.id.rateus){
                     rateus();
                 }else if (menuItem.getItemId() == R.id.updatenow){
                     rateus();
-                }else if (menuItem.getItemId() == R.id.resquerid){
-                    Intent intent = new Intent(HomeActivity.this, RescuerID.class);
-                    intent.putExtra("load_fragment", "loginfragment");
-                    startActivity(intent);
-                    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
                 }
 
                 // Close drawer after selection
@@ -296,7 +292,7 @@ public class HomeActivity extends AppCompatActivity {
     private void showWildlifeActDialog() {
         // Inflate the custom layout
         LayoutInflater inflater = getLayoutInflater();
-        android.view.View customView = inflater.inflate(R.layout.wildlifeactdialog, null);
+        View customView = inflater.inflate(R.layout.wildlifeactdialog, null);
 
         Button closebutton = customView.findViewById(R.id.closebutton);
 
@@ -323,7 +319,7 @@ public class HomeActivity extends AppCompatActivity {
     private void showContactUsDialog() {
         // Inflate the custom layout
         LayoutInflater inflater = getLayoutInflater();
-        android.view.View customView = inflater.inflate(R.layout.contactusdialog, null);
+        View customView = inflater.inflate(R.layout.contactusdialog, null);
 
         AppCompatButton emailbutton = customView.findViewById(R.id.emailbutton);
 
@@ -347,7 +343,7 @@ public class HomeActivity extends AppCompatActivity {
 
                 try {
                     startActivity(intent);
-                } catch (android.content.ActivityNotFoundException ex) {
+                } catch (ActivityNotFoundException ex) {
                     // Handle the case where Gmail is not installed
                     Intent fallbackIntent = new Intent(Intent.ACTION_SENDTO);
                     fallbackIntent.setData(Uri.parse("mailto:contact@binarybardbd.com"));
@@ -376,7 +372,7 @@ public class HomeActivity extends AppCompatActivity {
     private void showExitDialog() {
         // Inflate the custom layout
         LayoutInflater inflater = getLayoutInflater();
-        android.view.View customView = inflater.inflate(R.layout.exitdialog, null);
+        View customView = inflater.inflate(R.layout.exitdialog, null);
 
         AppCompatButton dialogButtonYes = customView.findViewById(R.id.yesbtn);
         AppCompatButton dialogButtonNo = customView.findViewById(R.id.nobtn);
@@ -415,7 +411,7 @@ public class HomeActivity extends AppCompatActivity {
             } else if (shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) {
 
                 LayoutInflater inflater = getLayoutInflater();
-                android.view.View customView = inflater.inflate(R.layout.exitdialog, null);
+                View customView = inflater.inflate(R.layout.exitdialog, null);
 
                 TextView dialog_message = customView.findViewById(R.id.dialog_message);
 
@@ -436,7 +432,7 @@ public class HomeActivity extends AppCompatActivity {
 
                 // dialog btn workable
                 dialogButtonYes.setOnClickListener(v -> {
-                    requestPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS);
+                    requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
                     dialog.dismiss();
                 });
                 dialogButtonNo.setOnClickListener(v -> dialog.dismiss());
