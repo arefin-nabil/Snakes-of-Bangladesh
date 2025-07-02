@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     tools:context=".listfragments.ListFragmentActivity"
     android:orientation="vertical"
-    android:background="@color/Day_BG"
+    android:background="@color/Night_AppBar"
     >
 
     <LinearLayout

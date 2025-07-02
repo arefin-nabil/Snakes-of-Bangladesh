@@ -9,7 +9,7 @@
     </style>
 
     <style name="Theme.SnakesOfBangladesh" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:statusBarColor">#6A9D17</item>
+
         <item name="android:windowLightStatusBar">false </item>
     </style>
 
