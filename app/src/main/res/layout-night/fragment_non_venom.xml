@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -7,7 +7,6 @@
     tools:context=".snakefragments.NonVenomFragment"
     android:background="@color/Night_BG"
     android:orientation="vertical">
-
 
     <com.airbnb.lottie.LottieAnimationView
         android:id="@+id/lottieAnimationView"
@@ -19,43 +18,19 @@
         app:lottie_loop="false"
         app:lottie_rawRes="@raw/nointernet"
         android:visibility="gone"
-        android:contentDescription="no internet"
+        android:contentDescription="nointernet"
         />
 
-    <View
-        android:id="@+id/view"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/Night_BG"
-        />
-
-    <!-- SearchView Section -->
-    <androidx.appcompat.widget.SearchView
-        android:id="@+id/searchview"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:queryHint="সাপের নাম লিখে সার্চ করুন..."
-        app:iconifiedByDefault="false"
-        android:background="@drawable/searchbg"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@+id/view"
-        />
-
-    <!-- RecyclerView Section -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_margin="8dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/searchview"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:contentDescription="item"/>
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        android:paddingTop="@dimen/_5sdp"
+        android:paddingBottom="@dimen/_5sdp"
+        android:contentDescription="items"
+        />
 
     <LinearLayout
         android:id="@+id/loadinglottie"
@@ -64,7 +39,7 @@
         android:layout_centerInParent="true"
         android:gravity="center"
         android:orientation="vertical"
-        android:visibility="gone"
+        android:visibility="visible"
         android:contentDescription="loading">
 
         <com.airbnb.lottie.LottieAnimationView
@@ -75,9 +50,7 @@
             app:lottie_colorFilter="@color/Theme_color"
             app:lottie_loop="true"
             app:lottie_rawRes="@raw/loadingsquare"
-            android:contentDescription="anim"/>
-
+            android:contentDescription="lottie"/>
     </LinearLayout>
 
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</RelativeLayout>

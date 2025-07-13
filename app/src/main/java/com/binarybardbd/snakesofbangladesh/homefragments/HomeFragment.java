@@ -42,29 +42,29 @@ public class HomeFragment extends Fragment {
 
         // Set item click listener
         gridView.setOnItemClickListener((parent, view1, position, id) -> {
-            if (position >= 0 && position <= 3) {
+            if (position >= 0 && position <= 4) {
                 snakelistactivity(position);
-            } else if (position == 4) {
+            } else if (position == 5) {
                 Intent intent = new Intent(getActivity(), AllFregmentsActivity.class);
                 intent.putExtra("load_fragment", "SnakebiteFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-            } else if (position == 5) {
+            } else if (position == 6) {
                 Intent intent = new Intent(getActivity(), ListFragmentActivity.class);
                 intent.putExtra("load_fragment", "HospFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-            } else if (position == 6) {
+            } else if (position == 7) {
                 Intent intent = new Intent(getActivity(), AllFregmentsActivity.class);
                 intent.putExtra("load_fragment", "PosterFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-            } else if (position == 7) {
+            } else if (position == 8) {
                 Intent intent = new Intent(getActivity(), ListFragmentActivity.class);
                 intent.putExtra("load_fragment", "EmergencyFragment");
                 startActivity(intent);
                 requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-            } else if (position == 8) {
+            } else if (position == 9) {
                 Intent intent = new Intent(getActivity(), AllFregmentsActivity.class);
                 intent.putExtra("load_fragment", "BooksFragment");
                 startActivity(intent);
@@ -78,6 +78,11 @@ public class HomeFragment extends Fragment {
 
     //========================= hashmap data created for recyclerview Starts Here ================================
     private void hashMapdata(){
+        hashMap = new HashMap<>();
+        hashMap.put("titel", "সকল সাপ");
+        hashMap.put("image", R.drawable.allsnake);
+        arrayList.add(hashMap);
+
         hashMap = new HashMap<>();
         hashMap.put("titel", "নির্বিষ সাপ");
         hashMap.put("image", R.drawable.nonvenom);

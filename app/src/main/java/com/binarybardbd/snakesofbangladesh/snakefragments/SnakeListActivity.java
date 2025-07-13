@@ -80,6 +80,7 @@ public class SnakeListActivity extends AppCompatActivity {
     public void loadtablayout(){
 
         List<TabModel> tabs = Arrays.asList(
+                new TabModel("সকল সাপ", AllSnakeFragment.class),
                 new TabModel("নির্বিষ সাপ", NonVenomFragment.class),
                 new TabModel("মৃদু বিষধর সাপ", MidVenomFragment.class),
                 new TabModel("বিষধর সাপ", VenomousFragment.class),
