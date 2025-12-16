@@ -41,7 +41,9 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.bdtopcoder.smartadmob.AdmobAd;
 import com.binarybardbd.snakesofbangladesh.R;
+import com.binarybardbd.snakesofbangladesh.listfragments.ArticleListFragment;
 import com.binarybardbd.snakesofbangladesh.listfragments.ListFragmentActivity;
+import com.binarybardbd.snakesofbangladesh.listfragments.QnaListFragment;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
@@ -134,13 +136,13 @@ public class HomeActivity extends AppCompatActivity {
                         fragmentTransaction.commit();
                     }
                 } else if (menuItem.getItemId() == R.id.faquestion) {
-                    if (!(currentFragment instanceof QnaFragment)) {
-                        fragmentTransaction.replace(R.id.framelayout, new QnaFragment());
+                    if (!(currentFragment instanceof QnaListFragment)) {
+                        fragmentTransaction.replace(R.id.framelayout, new QnaListFragment());
                         fragmentTransaction.commit();
                     }
                 } else if (menuItem.getItemId() == R.id.article) {
-                    if (!(currentFragment instanceof ArticleFragment)) {
-                        fragmentTransaction.replace(R.id.framelayout, new ArticleFragment());
+                    if (!(currentFragment instanceof ArticleListFragment)) {
+                        fragmentTransaction.replace(R.id.framelayout, new ArticleListFragment());
                         fragmentTransaction.commit();
 
                     }
@@ -320,7 +322,7 @@ public class HomeActivity extends AppCompatActivity {
 
         // dialog btn workable
         closebutton.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://snakesofbd.binarybardbd.com/bookpdf/WildlifeAct2012.pdf"));
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/search?q=wildlife+act+2012"));
             startActivity(intent);
             dialog.dismiss();
 
@@ -352,7 +354,7 @@ public class HomeActivity extends AppCompatActivity {
                 // Open email app with predefined email
                 Intent intent = new Intent(Intent.ACTION_SENDTO);
                 intent.setType("text/plain");
-                intent.putExtra(Intent.EXTRA_EMAIL, new String[]{"contact@binarybardbd.com"}); // Recipient
+                intent.putExtra(Intent.EXTRA_EMAIL, new String[]{"nurularefinnabil@gmail.com"}); // Recipient
                 intent.putExtra(Intent.EXTRA_SUBJECT, "Default Subject");
 
                 try {
@@ -360,7 +362,7 @@ public class HomeActivity extends AppCompatActivity {
                 } catch (ActivityNotFoundException ex) {
                     // Handle the case where Gmail is not installed
                     Intent fallbackIntent = new Intent(Intent.ACTION_SENDTO);
-                    fallbackIntent.setData(Uri.parse("mailto:contact@binarybardbd.com"));
+                    fallbackIntent.setData(Uri.parse("mailto:nurularefinnabil@gmail.com"));
                     startActivity(Intent.createChooser(fallbackIntent, "Send Email"));
                 }
                 dialog.dismiss();

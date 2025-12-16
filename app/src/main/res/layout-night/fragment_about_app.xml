@@ -158,39 +158,40 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
-                android:text="contact@binarybardbd.com"
+                android:text="nurularefinnabil@gmail.com"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_15ssp"
+                android:paddingBottom="16dp"
                 android:textStyle="bold|italic" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:justificationMode="inter_word"
-                android:lineSpacingExtra="4dp"
-                android:padding="16dp"
-                android:paddingTop="16dp"
-                android:text="ভিজিট করুন আমাদের ওয়েবসাইট"
-                android:textColor="@color/white"
-                android:textSize="@dimen/_13ssp"
-                android:textStyle="bold"
-                tools:ignore="HardcodedText" />
+<!--            <TextView-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:gravity="center_horizontal"-->
+<!--                android:justificationMode="inter_word"-->
+<!--                android:lineSpacingExtra="4dp"-->
+<!--                android:padding="16dp"-->
+<!--                android:paddingTop="16dp"-->
+<!--                android:text="ভিজিট করুন আমাদের ওয়েবসাইট"-->
+<!--                android:textColor="@color/white"-->
+<!--                android:textSize="@dimen/_13ssp"-->
+<!--                android:textStyle="bold"-->
+<!--                tools:ignore="HardcodedText" />-->
 
-            <TextView
-                android:id="@+id/visitwebsite"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:autoLink="web"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:paddingBottom="16dp"
-                android:text="https://snakesofbd.binarybardbd.com/\n"
-                android:textColor="@color/white"
-                android:textSize="@dimen/_15ssp"
-                android:textStyle="bold" />
+<!--            <TextView-->
+<!--                android:id="@+id/visitwebsite"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginBottom="8dp"-->
+<!--                android:autoLink="web"-->
+<!--                android:clickable="true"-->
+<!--                android:focusable="true"-->
+<!--                android:gravity="center"-->
+<!--                android:paddingBottom="16dp"-->
+<!--                android:text="https://snakesofbd.binarybardbd.com/\n"-->
+<!--                android:textColor="@color/white"-->
+<!--                android:textSize="@dimen/_15ssp"-->
+<!--                android:textStyle="bold" />-->
 
 
             <TextView
