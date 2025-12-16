@@ -88,15 +88,15 @@ public class ListFragmentActivity extends AppCompatActivity {
             fragmentTransaction.replace(R.id.framelayout1, new ArticleListFragment());
         }
 
-        String fragmentToLoad4 = getIntent().getStringExtra("load_fragment");
-        if ("MediHospListFragment".equals(fragmentToLoad4)) {
-            fragmentTransaction.replace(R.id.framelayout1, new MediHospListFragment());
-        }
-
-        String fragmentToLoad5 = getIntent().getStringExtra("load_fragment");
-        if ("ZelaHospListFragment".equals(fragmentToLoad5)) {
-            fragmentTransaction.replace(R.id.framelayout1, new ZelaHospListFragment());
-        }
+//        String fragmentToLoad4 = getIntent().getStringExtra("load_fragment");
+//        if ("MediHospListFragment".equals(fragmentToLoad4)) {
+//            fragmentTransaction.replace(R.id.framelayout1, new MediHospListFragment());
+//        }
+//
+//        String fragmentToLoad5 = getIntent().getStringExtra("load_fragment");
+//        if ("ZelaHospListFragment".equals(fragmentToLoad5)) {
+//            fragmentTransaction.replace(R.id.framelayout1, new ZelaHospListFragment());
+//        }
 
         String fragmentToLoad7 = getIntent().getStringExtra("load_fragment");
         if ("AboutAppFragment".equals(fragmentToLoad7)) {

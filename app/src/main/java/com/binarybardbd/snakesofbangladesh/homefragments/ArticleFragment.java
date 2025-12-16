@@ -141,7 +141,7 @@ public class ArticleFragment extends Fragment {
         hashMap = new HashMap<>();
         hashMap.put("title11", "সাপের বিষের তীব্রতা কীভাবে পরিমাপ করা হয়?");
         hashMap.put("author11", "ফেরদৌস আলম");
-        hashMap.put("coverimg11", "https://files.binarybardbd.com/Snakesbd/imgs/article/offline_art1.jpg");
+        hashMap.put("coverimg11", "https://cdn.jsdelivr.net/gh/arefin-nabil/app-img@master/article/offline_art1.jpg");
         hashMap.put("authorimg11", "https://files.binarybardbd.com/Snakesbd/imgs/rescuer/ferdousalam.jpg");
         hashMap.put("authordesc11", "President, WSRTBD");
         hashMap.put("text11", "আমাদের অনেকের মনে প্রশ্ন জাগে, 'সাপের বিষের তীব্রতা কীভাবে পরিমাপ করা হয়?' আসুন জেনে নেই বিষের তীব্রতা পরিমাপের পদ্ধতি। \n" +
@@ -164,7 +164,7 @@ public class ArticleFragment extends Fragment {
         hashMap2 = new HashMap<>();
         hashMap2.put("title", "সাপ সম্পর্কে ১০ টি অজানা তথ্য");
         hashMap2.put("author", "নাবিদ আল জুবায়ের");
-        hashMap2.put("coverimg", "https://files.binarybardbd.com/Snakesbd/imgs/article/offline_art2.jpg");
+        hashMap2.put("coverimg", "https://cdn.jsdelivr.net/gh/arefin-nabil/app-img@master/article/offline_art2.jpg");
         hashMap2.put("authorimg", "https://files.binarybardbd.com/Snakesbd/imgs/rescuer/nabidaljubayer.jpg");
         hashMap2.put("authordesc", "Organizing Secretary, WSRTBD");
         hashMap2.put("text1", "সাপ দেখে ভয় পায়না এমন লোক পাওয়া দুষ্কর। সাপ সম্পর্কে ভুল তথ্য জানার ফলে মানুষ সাপকে ভয় পায়, ভয় না পেয়ে একটু সতর্ক থাকলেই সাপে কামড় এড়ানো সম্ভব। সাপের প্রতি মানুষের ব্যপক আগ্রহ, আগ্রহের মাত্রা বৃদ্ধি করতে সাপ সম্পর্কে এমন কিছু তথ্য দিবো যেগুলো হয়তো কখনো জানা ছিলোনা আপনাদের!\n" +

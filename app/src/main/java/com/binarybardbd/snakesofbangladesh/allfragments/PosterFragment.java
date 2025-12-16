@@ -20,12 +20,13 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.airbnb.lottie.LottieAnimationView;
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.Volley;
+// ❌ REMOVE THESE - No longer needed for offline
+// import com.android.volley.Request;
+// import com.android.volley.RequestQueue;
+// import com.android.volley.Response;
+// import com.android.volley.VolleyError;
+// import com.android.volley.toolbox.JsonArrayRequest;
+// import com.android.volley.toolbox.Volley;
 import com.binarybardbd.snakesofbangladesh.R;
 import com.binarybardbd.snakesofbangladesh.listfragments.ListFragmentActivity;
 import com.bumptech.glide.Glide;
@@ -34,6 +35,9 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+// ✅ ADD THIS - For reading files from assets
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -45,6 +49,7 @@ public class PosterFragment extends Fragment {
     LottieAnimationView lottieAnimationView;
     ArrayList<HashMap<String, String>> arrayList = new ArrayList<>();
     MyAdapter adapter;
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -54,7 +59,6 @@ public class PosterFragment extends Fragment {
         loadinglottie = view.findViewById(R.id.loadinglottie);
         lottieAnimationView = view.findViewById(R.id.lottieAnimationView);
         swipeRefreshLayout = view.findViewById(R.id.swipeRefreshLayout);
-
 
         swipeRefreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
             @Override
@@ -78,50 +82,72 @@ public class PosterFragment extends Fragment {
         return view;
     }
 
+    // ❌ REMOVE OLD loadImages() METHOD
+    // ✅ ADD THIS NEW METHOD - Load from assets
     private void loadImages() {
         loadinglottie.setVisibility(View.VISIBLE);
 
-        String url = "https://files.binarybardbd.com/Snakesbd/json/poster.json";
+        try {
+            // Read JSON file from assets/json/poster.json
+            String jsonString = loadJSONFromAsset("json/poster.json");
 
-        JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
-                new Response.Listener<JSONArray>() {
-                    @Override
-                    public void onResponse(JSONArray jsonArray) {
-                        try {
-                            for (int x = 0; x < jsonArray.length(); x++) {
-                                JSONObject jsnarray = jsonArray.getJSONObject(x);
-                                String image = jsnarray.getString("image");
+            if (jsonString != null) {
+                JSONArray jsonArray = new JSONArray(jsonString);
 
-                                HashMap<String, String> hashMap = new HashMap<>();
-                                hashMap.put("image", image);
-                                arrayList.add(hashMap);
-                            }
+                for (int x = 0; x < jsonArray.length(); x++) {
+                    JSONObject jsnarray = jsonArray.getJSONObject(x);
+                    String image = jsnarray.getString("image");
 
-                            adapter.notifyDataSetChanged();
-                            loadinglottie.setVisibility(View.GONE);
-                            swipeRefreshLayout.setRefreshing(false);
+                    HashMap<String, String> hashMap = new HashMap<>();
+                    hashMap.put("image", image);
+                    arrayList.add(hashMap);
+                }
 
-                        } catch (JSONException e) {
-                            Log.e("PosterActivity", "JSON Parsing Error", e);
-                            swipeRefreshLayout.setRefreshing(false);
-                            loadinglottie.setVisibility(View.GONE);
-                            Toast.makeText(getActivity(), "Data parsing error. We're working to resolve it.", Toast.LENGTH_SHORT).show();
-                        }
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        swipeRefreshLayout.setRefreshing(false);
+                // Update UI on main thread
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(() -> {
+                        adapter.notifyDataSetChanged();
                         loadinglottie.setVisibility(View.GONE);
-                        lottieAnimationView.setVisibility(View.VISIBLE);
-                        recyclerView.setVisibility(View.GONE);
-                        Toast.makeText(getActivity(), "Please check your internet connection and try again.", Toast.LENGTH_SHORT).show();
-                    }
-                });
+                        swipeRefreshLayout.setRefreshing(false);
+                    });
+                }
+            }
 
-        RequestQueue queue = Volley.newRequestQueue(getContext());
-        queue.add(arrayRequest);
+        } catch (JSONException e) {
+            Log.e("PosterFragment", "JSON Parsing Error", e);
+            handleError("Data parsing error. We're working to resolve it.");
+        }
+    }
+
+    // ✅ ADD THIS NEW METHOD - Helper to read JSON from assets
+    private String loadJSONFromAsset(String fileName) {
+        String json = null;
+        try {
+            InputStream is = getContext().getAssets().open(fileName);
+            int size = is.available();
+            byte[] buffer = new byte[size];
+            is.read(buffer);
+            is.close();
+            json = new String(buffer, "UTF-8");
+        } catch (IOException ex) {
+            Log.e("Asset Error", "Error reading " + fileName, ex);
+            handleError("Error loading posters");
+            return null;
+        }
+        return json;
+    }
+
+    // ✅ ADD THIS NEW METHOD - Handle errors
+    private void handleError(String message) {
+        if (getActivity() != null) {
+            getActivity().runOnUiThread(() -> {
+                swipeRefreshLayout.setRefreshing(false);
+                loadinglottie.setVisibility(View.GONE);
+                lottieAnimationView.setVisibility(View.VISIBLE);
+                recyclerView.setVisibility(View.GONE);
+                Toast.makeText(getActivity(), message, Toast.LENGTH_SHORT).show();
+            });
+        }
     }
 
     private static class MyAdapter extends RecyclerView.Adapter<MyAdapter.MyViewHolder> {
@@ -177,5 +203,4 @@ public class PosterFragment extends Fragment {
             return dataList.size();
         }
     }
-
 }

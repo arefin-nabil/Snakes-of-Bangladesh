@@ -21,18 +21,22 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.Volley;
+// ❌ REMOVE THESE - No longer needed for offline
+// import com.android.volley.Request;
+// import com.android.volley.RequestQueue;
+// import com.android.volley.Response;
+// import com.android.volley.VolleyError;
+// import com.android.volley.toolbox.JsonArrayRequest;
+// import com.android.volley.toolbox.Volley;
 import com.binarybardbd.snakesofbangladesh.R;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+// ✅ ADD THIS - For reading files from assets
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -52,67 +56,109 @@ public class SnakebiteFragment extends Fragment {
         loadinglottie = view.findViewById(R.id.loadinglottie);
         lottieAnimationView = view.findViewById(R.id.lottieAnimationView);
 
-
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.setAdapter(new myAdapter(getContext(), arrayList));
 
         loadinglottie.setVisibility(View.VISIBLE);
 
+        // ❌ REMOVE THIS OLD CODE - No more Volley/URL
+        /*
         String url = "https://files.binarybardbd.com/Snakesbd/json/snakebite.json";
 
         JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
                     @Override
                     public void onResponse(JSONArray jsonArray) {
-
-                        try {
-
-                            for (int x=0; x<jsonArray.length(); x++){
-
-                                loadinglottie.setVisibility(View.GONE);
-
-                                JSONObject jsnarray = jsonArray.getJSONObject(x);
-
-                                Log.d("Sresponse", jsnarray.toString());
-
-                                String question = jsnarray.getString("question");
-                                String answer = jsnarray.getString("answer");
-                                String author = jsnarray.getString("author");
-
-                                hashMap=new HashMap<>();
-                                hashMap.put("question",question);
-                                hashMap.put("answer",answer);
-                                hashMap.put("author",author);
-                                arrayList.add(hashMap);
-
-                                myAdapter adapter = new myAdapter(getContext(), arrayList);
-                                recyclerView.setAdapter(adapter);
-                                recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-
-                            }
-
-                        } catch (JSONException e) {
-                            throw new RuntimeException(e);
-                        }
+                        // ... old code
                     }
-
                 }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                loadinglottie.setVisibility(View.GONE);
-                lottieAnimationView.setVisibility(View.VISIBLE);
-                recyclerView.setVisibility(View.GONE);
-                Toast.makeText(getActivity(), "Please check your internet connection and try again.", Toast.LENGTH_SHORT).show();
+                // ... old code
             }
         });
 
         RequestQueue queue = Volley.newRequestQueue(getContext());
         queue.add(arrayRequest);
+        */
 
+        // ✅ ADD THIS NEW CODE - Load from assets
+        loadSnakebiteFromAssets();
 
         return view;
     }
 
+    // ✅ ADD THIS NEW METHOD - Loads JSON from assets folder
+    private void loadSnakebiteFromAssets() {
+        try {
+            // Read JSON file from assets/json/snakebite.json
+            String jsonString = loadJSONFromAsset("json/snakebite.json");
+
+            if (jsonString != null) {
+                JSONArray jsonArray = new JSONArray(jsonString);
+
+                for (int x = 0; x < jsonArray.length(); x++) {
+                    JSONObject jsnarray = jsonArray.getJSONObject(x);
+
+                    Log.d("Sresponse", jsnarray.toString());
+
+                    String question = jsnarray.getString("question");
+                    String answer = jsnarray.getString("answer");
+                    String author = jsnarray.getString("author");
+
+                    hashMap = new HashMap<>();
+                    hashMap.put("question", question);
+                    hashMap.put("answer", answer);
+                    hashMap.put("author", author);
+                    arrayList.add(hashMap);
+                }
+
+                // Update UI on main thread
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(() -> {
+                        loadinglottie.setVisibility(View.GONE);
+
+                        myAdapter adapter = new myAdapter(getContext(), arrayList);
+                        recyclerView.setAdapter(adapter);
+                        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+                    });
+                }
+            }
+
+        } catch (JSONException e) {
+            Log.e("JSON Error", e.toString());
+            handleError();
+        }
+    }
+
+    // ✅ ADD THIS NEW METHOD - Helper to read JSON from assets
+    private String loadJSONFromAsset(String fileName) {
+        String json = null;
+        try {
+            InputStream is = getContext().getAssets().open(fileName);
+            int size = is.available();
+            byte[] buffer = new byte[size];
+            is.read(buffer);
+            is.close();
+            json = new String(buffer, "UTF-8");
+        } catch (IOException ex) {
+            Log.e("Asset Error", "Error reading " + fileName, ex);
+            return null;
+        }
+        return json;
+    }
+
+    // ✅ ADD THIS NEW METHOD - Handle errors
+    private void handleError() {
+        if (getActivity() != null) {
+            getActivity().runOnUiThread(() -> {
+                loadinglottie.setVisibility(View.GONE);
+                lottieAnimationView.setVisibility(View.VISIBLE);
+                recyclerView.setVisibility(View.GONE);
+                Toast.makeText(getContext(), "Error loading data", Toast.LENGTH_SHORT).show();
+            });
+        }
+    }
 
     //=============== Adapter Class created for recyclerview STARTS here================================
     private class myAdapter extends RecyclerView.Adapter<myAdapter.myViewholder> {
@@ -162,9 +208,7 @@ public class SnakebiteFragment extends Fragment {
             holder.answer.setText(answer);
             holder.author.setText(author);
 
-
-// Set the visibility and arrow icon based on the expandedPositions state
-
+            // Set the visibility and arrow icon based on the expandedPositions state
             boolean isExpanded = expandedPosition == position;
 
             boolean isDarkMode = (getActivity().getResources().getConfiguration().uiMode
@@ -177,7 +221,6 @@ public class SnakebiteFragment extends Fragment {
             }else {
                 holder.motherLayout.setBackgroundColor(isExpanded ? Color.parseColor("#D8C2FFC5") : Color.parseColor("#FFFFF0"));
             }
-
 
             holder.arrowImg.setImageResource(isExpanded ? R.drawable.uparrow : R.drawable.downarrow);
 
@@ -205,6 +248,4 @@ public class SnakebiteFragment extends Fragment {
 
     }
     //=============== Adapter Class for recyclerview ENDS here ================================
-
-
 }

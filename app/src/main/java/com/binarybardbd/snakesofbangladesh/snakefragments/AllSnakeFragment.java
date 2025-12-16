@@ -22,12 +22,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.Volley;
 import com.binarybardbd.snakesofbangladesh.R;
 import com.binarybardbd.snakesofbangladesh.allfragments.AllFregmentsActivity;
 import com.bumptech.glide.Glide;
@@ -36,6 +30,8 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -49,16 +45,12 @@ public class AllSnakeFragment extends Fragment {
     HashMap<String, String> hashMap;
     LottieAnimationView lottieAnimationView;
 
-    // Counter to track completed requests
-    private int completedRequests = 0;
-    private final int totalRequests = 4;
-
-    // JSON URLs and their corresponding colors and fragment types
-    private final String[] jsonUrls = {
-            "https://files.binarybardbd.com/Snakesbd/json/nonvenom.json",
-            "https://files.binarybardbd.com/Snakesbd/json/midvenom.json",
-            "https://files.binarybardbd.com/Snakesbd/json/venemous.json",
-            "https://files.binarybardbd.com/Snakesbd/json/seasnakes.json"
+    // JSON file names in assets/json folder
+    private final String[] jsonFiles = {
+            "json/nonvenom.json",
+            "json/midvenom.json",
+            "json/venemous.json",
+            "json/seasnakes.json"
     };
 
     private final String[] cardColors = {
@@ -110,106 +102,101 @@ public class AllSnakeFragment extends Fragment {
         });
 
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-        recyclerView.setAdapter(new myAdapter(getContext(), arrayList));
 
         loadinglottie.setVisibility(View.VISIBLE);
         searchview.setVisibility(View.GONE);
 
-        // Load data from all JSON sources
-        loadAllSnakeData();
+        // Load data from local JSON files
+        loadAllSnakeDataFromAssets();
 
         return view;
     }
 
-    private void loadAllSnakeData() {
-        RequestQueue queue = Volley.newRequestQueue(getContext());
+    private void loadAllSnakeDataFromAssets() {
+        try {
+            for (int i = 0; i < jsonFiles.length; i++) {
+                String jsonString = loadJSONFromAsset(jsonFiles[i]);
 
-        for (int i = 0; i < jsonUrls.length; i++) {
-            final int categoryIndex = i;
+                if (jsonString != null) {
+                    JSONArray jsonArray = new JSONArray(jsonString);
 
-            JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, jsonUrls[i], null,
-                    new Response.Listener<JSONArray>() {
-                        @Override
-                        public void onResponse(JSONArray jsonArray) {
-                            try {
-                                for (int x = 0; x < jsonArray.length(); x++) {
-                                    JSONObject jsnarray = jsonArray.getJSONObject(x);
+                    for (int x = 0; x < jsonArray.length(); x++) {
+                        JSONObject jsnarray = jsonArray.getJSONObject(x);
 
-                                    Log.d("Sresponse", jsnarray.toString());
+                        String snakebangname = jsnarray.getString("snakebangname");
+                        String snakeengname = jsnarray.getString("snakeengname");
+                        String snakesciname = jsnarray.getString("snakesciname");
+                        String identity = jsnarray.getString("identity");
+                        String detail = jsnarray.getString("detail");
+                        String ending = jsnarray.getString("ending");
+                        String image1 = jsnarray.getString("image1");
+                        String image2 = jsnarray.getString("image2");
+                        String image3 = jsnarray.getString("image3");
 
-                                    String snakebangname = jsnarray.getString("snakebangname");
-                                    String snakeengname = jsnarray.getString("snakeengname");
-                                    String snakesciname = jsnarray.getString("snakesciname");
-                                    String identity = jsnarray.getString("identity");
-                                    String detail = jsnarray.getString("detail");
-                                    String ending = jsnarray.getString("ending");
-                                    String image1 = jsnarray.getString("image1");
-                                    String image2 = jsnarray.getString("image2");
-                                    String image3 = jsnarray.getString("image3");
+                        hashMap = new HashMap<>();
+                        hashMap.put("snakebangname", snakebangname);
+                        hashMap.put("snakeengname", snakeengname);
+                        hashMap.put("snakesciname", snakesciname);
+                        hashMap.put("identity", identity);
+                        hashMap.put("detail", detail);
+                        hashMap.put("ending", ending);
+                        hashMap.put("image1", image1);
+                        hashMap.put("image2", image2);
+                        hashMap.put("image3", image3);
+                        hashMap.put("category", categoryNames[i]);
+                        hashMap.put("cardColor", cardColors[i]);
+                        hashMap.put("fragmentType", fragmentTypes[i]);
 
-                                    hashMap = new HashMap<>();
-                                    hashMap.put("snakebangname", snakebangname);
-                                    hashMap.put("snakeengname", snakeengname);
-                                    hashMap.put("snakesciname", snakesciname);
-                                    hashMap.put("identity", identity);
-                                    hashMap.put("detail", detail);
-                                    hashMap.put("ending", ending);
-                                    hashMap.put("image1", image1);
-                                    hashMap.put("image2", image2);
-                                    hashMap.put("image3", image3);
-                                    // Add category information
-                                    hashMap.put("category", categoryNames[categoryIndex]);
-                                    hashMap.put("cardColor", cardColors[categoryIndex]);
-                                    hashMap.put("fragmentType", fragmentTypes[categoryIndex]);
-
-                                    arrayList.add(hashMap);
-                                }
-
-                                // Increment completed requests counter
-                                completedRequests++;
-
-                                // If all requests are completed, shuffle and update adapter
-                                if (completedRequests == totalRequests) {
-                                    // Shuffle the list for random display (optional)
-                                    Collections.shuffle(arrayList);
-
-                                    // Update UI on main thread
-                                    getActivity().runOnUiThread(() -> {
-                                        loadinglottie.setVisibility(View.GONE);
-                                        searchview.setVisibility(View.VISIBLE);
-
-                                        myAdapter adapter = new myAdapter(getContext(), arrayList);
-                                        recyclerView.setAdapter(adapter);
-                                        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-                                    });
-                                }
-
-                            } catch (JSONException e) {
-                                Log.e("JSON Error", e.toString());
-                                handleError();
-                            }
-                        }
-                    }, new Response.ErrorListener() {
-                @Override
-                public void onErrorResponse(VolleyError error) {
-                    Log.e("Volley Error", error.toString());
-                    handleError();
+                        arrayList.add(hashMap);
+                    }
                 }
-            });
+            }
 
-            queue.add(arrayRequest);
+            // Shuffle for random display (optional)
+            Collections.shuffle(arrayList);
+
+            // Update UI
+            if (getActivity() != null) {
+                getActivity().runOnUiThread(() -> {
+                    loadinglottie.setVisibility(View.GONE);
+                    searchview.setVisibility(View.VISIBLE);
+
+                    myAdapter adapter = new myAdapter(getContext(), arrayList);
+                    recyclerView.setAdapter(adapter);
+                });
+            }
+
+        } catch (JSONException e) {
+            Log.e("JSON Error", e.toString());
+            handleError();
         }
     }
 
+    // Helper method to read JSON from assets folder
+    private String loadJSONFromAsset(String fileName) {
+        String json = null;
+        try {
+            InputStream is = getContext().getAssets().open(fileName);
+            int size = is.available();
+            byte[] buffer = new byte[size];
+            is.read(buffer);
+            is.close();
+            json = new String(buffer, "UTF-8");
+        } catch (IOException ex) {
+            Log.e("Asset Error", "Error reading " + fileName, ex);
+            return null;
+        }
+        return json;
+    }
+
     private void handleError() {
-        completedRequests++;
-        if (completedRequests == totalRequests) {
+        if (getActivity() != null) {
             getActivity().runOnUiThread(() -> {
                 loadinglottie.setVisibility(View.GONE);
                 lottieAnimationView.setVisibility(View.VISIBLE);
                 recyclerView.setVisibility(View.GONE);
                 searchview.setVisibility(View.GONE);
-                Toast.makeText(getContext(), "Please check your internet connection and try again.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), "Error loading snake data", Toast.LENGTH_SHORT).show();
             });
         }
     }
@@ -226,7 +213,7 @@ public class AllSnakeFragment extends Fragment {
         }
 
         private class myViewholder extends RecyclerView.ViewHolder {
-            TextView snakebangname, snakeengname, snakesciname, categoryText;
+            TextView snakebangname, snakeengname, snakesciname;
             CardView snakecardbg;
             ImageView snakeimg;
 
@@ -237,8 +224,6 @@ public class AllSnakeFragment extends Fragment {
                 snakesciname = itemView.findViewById(R.id.snakesciname);
                 snakecardbg = itemView.findViewById(R.id.snakecardbg);
                 snakeimg = itemView.findViewById(R.id.snakeimg);
-                // Add category text view if exists in your layout
-                // categoryText = itemView.findViewById(R.id.categoryText);
             }
         }
 
@@ -266,7 +251,7 @@ public class AllSnakeFragment extends Fragment {
             String cardColor = hashMap.get("cardColor");
             String fragmentType = hashMap.get("fragmentType");
 
-            // Load profile image using Glide
+            // Load image using Glide
             Glide.with(context)
                     .load(image1)
                     .fitCenter()
@@ -274,17 +259,10 @@ public class AllSnakeFragment extends Fragment {
                     .placeholder(R.drawable.loadingimg)
                     .into(holder.snakeimg);
 
-            // Set card background color based on category
             holder.snakecardbg.setCardBackgroundColor(Color.parseColor(cardColor));
-
             holder.snakebangname.setText(snakebangname);
             holder.snakeengname.setText(snakeengname);
             holder.snakesciname.setText(snakesciname);
-
-            // Set category text if you have a TextView for it
-            // if (holder.categoryText != null) {
-            //     holder.categoryText.setText(category);
-            // }
 
             holder.snakecardbg.setOnClickListener(v -> {
                 Intent intent = new Intent(context, AllFregmentsActivity.class);
@@ -307,7 +285,6 @@ public class AllSnakeFragment extends Fragment {
                 }
             });
 
-            // Item animation
             holder.itemView.startAnimation(AnimationUtils.loadAnimation(context, android.R.anim.slide_in_left));
         }
 
@@ -316,7 +293,6 @@ public class AllSnakeFragment extends Fragment {
             return filteredList.size();
         }
 
-        // Enhanced filter method for SearchView
         public void filter(String query) {
             filteredList.clear();
 
@@ -329,7 +305,6 @@ public class AllSnakeFragment extends Fragment {
                     String snakesciname = item.get("snakesciname");
                     String category = item.get("category");
 
-                    // Case-insensitive search across all relevant fields including category
                     if ((snakebangname != null && snakebangname.toLowerCase().contains(query.toLowerCase())) ||
                             (snakeengname != null && snakeengname.toLowerCase().contains(query.toLowerCase())) ||
                             (snakesciname != null && snakesciname.toLowerCase().contains(query.toLowerCase())) ||
@@ -339,13 +314,6 @@ public class AllSnakeFragment extends Fragment {
                 }
             }
 
-            notifyDataSetChanged();
-        }
-
-        // Method to update the original list when new data is loaded
-        public void updateData(List<HashMap<String, String>> newData) {
-            this.originalList = new ArrayList<>(newData);
-            this.filteredList = new ArrayList<>(newData);
             notifyDataSetChanged();
         }
     }

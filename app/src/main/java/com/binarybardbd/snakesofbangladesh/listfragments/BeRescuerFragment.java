@@ -20,12 +20,13 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.Volley;
+// ❌ REMOVE - Volley imports
+// import com.android.volley.Request;
+// import com.android.volley.RequestQueue;
+// import com.android.volley.Response;
+// import com.android.volley.VolleyError;
+// import com.android.volley.toolbox.JsonArrayRequest;
+// import com.android.volley.toolbox.Volley;
 import com.bdtopcoder.smartadmob.AdmobAd;
 import com.bdtopcoder.smartadmob.AdmobAdCallBack;
 import com.binarybardbd.snakesofbangladesh.MyAdmob;
@@ -37,6 +38,9 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+// ✅ ADD - File reading imports
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -46,8 +50,9 @@ public class BeRescuerFragment extends Fragment {
     LottieAnimationView lottieAnimationView;
     RecyclerView recyclerView;
     ArrayList<HashMap<String, String>> arrayList = new ArrayList<>();
-    private long lastAdShownTime = 0; // Initialize to 0 (no ad shown yet)
-    private static final long AD_INTERVAL = 300000; // 5 minute in milliseconds
+    private long lastAdShownTime = 0;
+    private static final long AD_INTERVAL = 300000;
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -62,73 +67,112 @@ public class BeRescuerFragment extends Fragment {
         AdmobAd admobAd = new AdmobAd(getActivity());
         admobAd.loadAdmobInterstitialAd();
 
-        // Initialize RecyclerView
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-
-        // Initialize the adapter with the populated data
         recyclerView.setAdapter(new MyAdapter(getContext(), arrayList));
 
         loadinglottie.setVisibility(View.VISIBLE);
 
+        // ❌ REMOVE - Old URL loading code
+        /*
         String url = "https://files.binarybardbd.com/Snakesbd/json/berescuer.json";
 
         JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
                     @Override
                     public void onResponse(JSONArray jsonArray) {
-                        try {
-                            for (int x = 0; x < jsonArray.length(); x++) {
-                                JSONObject jsnarray = jsonArray.getJSONObject(x);
-
-                                String image = jsnarray.getString("image");
-                                String name = jsnarray.getString("name");
-                                String poster = jsnarray.getString("poster");
-                                String detail = jsnarray.getString("detail");
-                                String regUrl = jsnarray.getString("regUrl");
-                                String fbpg = jsnarray.getString("fbpg");
-                                String fbgrp = jsnarray.getString("fbgrp");
-
-
-                                HashMap<String, String> hashMap = new HashMap<>();
-                                hashMap.put("image", image);
-                                hashMap.put("name", name);
-                                hashMap.put("poster", poster);
-                                hashMap.put("detail", detail);
-                                hashMap.put("regUrl", regUrl);
-                                hashMap.put("fbpg", fbpg);
-                                hashMap.put("fbgrp", fbgrp);
-
-                                arrayList.add(hashMap);
-                            }
-
-                            MyAdapter adapter = new MyAdapter(getContext(), arrayList);
-                            recyclerView.setAdapter(adapter);
-                            recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-
-                            loadinglottie.setVisibility(View.GONE);
-
-                        } catch (JSONException e) {
-                            Log.e("PosterActivity", "JSON Parsing Error", e);
-                            loadinglottie.setVisibility(View.GONE);
-                            Toast.makeText(getContext(), "Data parsing error. We're working to resolve it.", Toast.LENGTH_SHORT).show();
-                        }
+                        // ... old code
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-
-                        loadinglottie.setVisibility(View.GONE);
-                        lottieAnimationView.setVisibility(View.VISIBLE);
-                        recyclerView.setVisibility(View.GONE);
-                        Toast.makeText(getActivity(), "Please check your internet connection and try again.", Toast.LENGTH_SHORT).show();
+                        // ... old code
                     }
                 });
 
         RequestQueue queue = Volley.newRequestQueue(getContext());
         queue.add(arrayRequest);
+        */
+
+        // ✅ ADD - Load from assets
+        loadRescuerDataFromAssets();
 
         return view;
+    }
+
+    // ✅ ADD - Method to load rescuer data
+    private void loadRescuerDataFromAssets() {
+        try {
+            String jsonString = loadJSONFromAsset("json/berescuer.json");
+
+            if (jsonString != null) {
+                JSONArray jsonArray = new JSONArray(jsonString);
+
+                for (int x = 0; x < jsonArray.length(); x++) {
+                    JSONObject jsnarray = jsonArray.getJSONObject(x);
+
+                    String image = jsnarray.getString("image");
+                    String name = jsnarray.getString("name");
+                    String poster = jsnarray.getString("poster");
+                    String detail = jsnarray.getString("detail");
+                    String regUrl = jsnarray.getString("regUrl");
+                    String fbpg = jsnarray.getString("fbpg");
+                    String fbgrp = jsnarray.getString("fbgrp");
+
+                    HashMap<String, String> hashMap = new HashMap<>();
+                    hashMap.put("image", image);
+                    hashMap.put("name", name);
+                    hashMap.put("poster", poster);
+                    hashMap.put("detail", detail);
+                    hashMap.put("regUrl", regUrl);
+                    hashMap.put("fbpg", fbpg);
+                    hashMap.put("fbgrp", fbgrp);
+
+                    arrayList.add(hashMap);
+                }
+
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(() -> {
+                        MyAdapter adapter = new MyAdapter(getContext(), arrayList);
+                        recyclerView.setAdapter(adapter);
+                        loadinglottie.setVisibility(View.GONE);
+                    });
+                }
+            }
+
+        } catch (JSONException e) {
+            Log.e("BeRescuerFragment", "JSON Parsing Error", e);
+            handleError();
+        }
+    }
+
+    // ✅ ADD - Helper to read JSON from assets
+    private String loadJSONFromAsset(String fileName) {
+        String json = null;
+        try {
+            InputStream is = getContext().getAssets().open(fileName);
+            int size = is.available();
+            byte[] buffer = new byte[size];
+            is.read(buffer);
+            is.close();
+            json = new String(buffer, "UTF-8");
+        } catch (IOException ex) {
+            Log.e("Asset Error", "Error reading " + fileName, ex);
+            return null;
+        }
+        return json;
+    }
+
+    // ✅ ADD - Error handler
+    private void handleError() {
+        if (getActivity() != null) {
+            getActivity().runOnUiThread(() -> {
+                loadinglottie.setVisibility(View.GONE);
+                lottieAnimationView.setVisibility(View.VISIBLE);
+                recyclerView.setVisibility(View.GONE);
+                Toast.makeText(getContext(), "Error loading rescuer data", Toast.LENGTH_SHORT).show();
+            });
+        }
     }
 
     private class MyAdapter extends RecyclerView.Adapter<MyAdapter.MyViewHolder> {
@@ -171,10 +215,8 @@ public class BeRescuerFragment extends Fragment {
             String fbpg = dataList.get(position).get("fbpg");
             String fbgrp = dataList.get(position).get("fbgrp");
 
-
             holder.name.setText(sname);
 
-            // Load image with Glide
             Glide.with(context)
                     .load(imageUrl)
                     .fitCenter()
@@ -185,7 +227,6 @@ public class BeRescuerFragment extends Fragment {
             holder.seemorebtn.setOnClickListener(v -> {
                 long currentTime = System.currentTimeMillis();
 
-                // Check if 1 minute has passed since the last ad was shown
                 if (currentTime - lastAdShownTime >= AD_INTERVAL) {
                     new AdmobAd(getActivity(), new AdmobAdCallBack() {
                         @Override
@@ -224,7 +265,6 @@ public class BeRescuerFragment extends Fragment {
 
             });
 
-            // Animation
             holder.itemView.startAnimation(AnimationUtils.loadAnimation(context, android.R.anim.slide_in_left));
         }
 
@@ -233,5 +273,4 @@ public class BeRescuerFragment extends Fragment {
             return dataList.size();
         }
     }
-
 }

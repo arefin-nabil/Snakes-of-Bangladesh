@@ -22,18 +22,22 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.Volley;
+// ❌ REMOVE - Volley imports
+// import com.android.volley.Request;
+// import com.android.volley.RequestQueue;
+// import com.android.volley.Response;
+// import com.android.volley.VolleyError;
+// import com.android.volley.toolbox.JsonArrayRequest;
+// import com.android.volley.toolbox.Volley;
 import com.binarybardbd.snakesofbangladesh.R;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+// ✅ ADD - File reading imports
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -45,6 +49,7 @@ public class QnaListFragment extends Fragment {
     SearchView searchview;
     ArrayList<HashMap<String, String>> arrayList = new ArrayList<>();
     HashMap<String, String> hashMap;
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -56,19 +61,15 @@ public class QnaListFragment extends Fragment {
         searchview = view.findViewById(R.id.searchview);
         searchview.clearFocus();
 
-        // Set listener for the SearchView
         searchview.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
-                // Optional: Handle the query submission
                 return false;
             }
             @Override
             public boolean onQueryTextChange(String newText) {
-                // Filter the RecyclerView data based on the text input in the SearchView
-
                 myAdapter adapter = (myAdapter) recyclerView.getAdapter();
-                adapter.filter(newText);// Call filter method of the adapter
+                adapter.filter(newText);
                 return false;
             }
         });
@@ -79,60 +80,102 @@ public class QnaListFragment extends Fragment {
         loadinglottie.setVisibility(View.VISIBLE);
         searchview.setVisibility(View.GONE);
 
+        // ❌ REMOVE - Old URL loading code
+        /*
         String url = "https://files.binarybardbd.com/Snakesbd/json/faq.json";
 
         JsonArrayRequest arrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
                     @Override
                     public void onResponse(JSONArray jsonArray) {
-
-                        try {
-
-                            for (int x=0; x<jsonArray.length(); x++){
-
-                                loadinglottie.setVisibility(View.GONE);
-                                searchview.setVisibility(View.VISIBLE);
-
-                                JSONObject jsnarray = jsonArray.getJSONObject(x);
-
-                                Log.d("Sresponse", jsnarray.toString());
-
-                                String question = jsnarray.getString("question");
-                                String answer = jsnarray.getString("answer");
-                                String author = jsnarray.getString("author");
-
-                                hashMap=new HashMap<>();
-                                hashMap.put("question",question);
-                                hashMap.put("answer",answer);
-                                hashMap.put("author",author);
-                                arrayList.add(hashMap);
-
-                                myAdapter adapter = new myAdapter(getContext(), arrayList);
-                                recyclerView.setAdapter(adapter);
-                                recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-
-                            }
-
-                        } catch (JSONException e) {
-                            throw new RuntimeException(e);
-                        }
+                        // ... old code
                     }
-
                 }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                loadinglottie.setVisibility(View.GONE);
-                lottieAnimationView.setVisibility(View.VISIBLE);
-                recyclerView.setVisibility(View.GONE);
-                searchview.setVisibility(View.GONE);
-                Toast.makeText(getActivity(), "Please check your internet connection and try again.", Toast.LENGTH_SHORT).show();
+                // ... old code
             }
         });
 
         RequestQueue queue = Volley.newRequestQueue(getContext());
         queue.add(arrayRequest);
+        */
+
+        // ✅ ADD - Load from assets
+        loadQnaFromAssets();
 
         return view;
+    }
+
+    // ✅ ADD - Method to load FAQ data
+    private void loadQnaFromAssets() {
+        try {
+            String jsonString = loadJSONFromAsset("json/faq.json");
+
+            if (jsonString != null) {
+                JSONArray jsonArray = new JSONArray(jsonString);
+
+                for (int x = 0; x < jsonArray.length(); x++) {
+                    JSONObject jsnarray = jsonArray.getJSONObject(x);
+
+                    Log.d("Sresponse", jsnarray.toString());
+
+                    String question = jsnarray.getString("question");
+                    String answer = jsnarray.getString("answer");
+                    String author = jsnarray.getString("author");
+
+                    hashMap = new HashMap<>();
+                    hashMap.put("question", question);
+                    hashMap.put("answer", answer);
+                    hashMap.put("author", author);
+                    arrayList.add(hashMap);
+                }
+
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(() -> {
+                        loadinglottie.setVisibility(View.GONE);
+                        searchview.setVisibility(View.VISIBLE);
+
+                        myAdapter adapter = new myAdapter(getContext(), arrayList);
+                        recyclerView.setAdapter(adapter);
+                    });
+                }
+            }
+
+        } catch (JSONException e) {
+            Log.e("JSON Error", e.toString());
+            handleError();
+        }
+    }
+
+    // ✅ ADD - Helper to read JSON from assets
+    private String loadJSONFromAsset(String fileName) {
+        String json = null;
+        try {
+            InputStream is = getContext().getAssets().open(fileName);
+            int size = is.available();
+            byte[] buffer = new byte[size];
+            is.read(buffer);
+            is.close();
+            json = new String(buffer, "UTF-8");
+        } catch (IOException ex) {
+            Log.e("Asset Error", "Error reading " + fileName, ex);
+            return null;
+        }
+        return json;
+    }
+
+    // ✅ ADD - Error handler
+    private void handleError() {
+        if (getActivity() != null) {
+            getActivity().runOnUiThread(() -> {
+                loadinglottie.setVisibility(View.GONE);
+                lottieAnimationView.setVisibility(View.VISIBLE);
+                recyclerView.setVisibility(View.GONE);
+                searchview.setVisibility(View.GONE);
+                Toast.makeText(getContext(), "Error loading FAQ data", Toast.LENGTH_SHORT).show();
+            });
+        }
     }
 
     private class myAdapter extends RecyclerView.Adapter<myAdapter.myViewholder> {
@@ -140,11 +183,10 @@ public class QnaListFragment extends Fragment {
         private List<HashMap<String, String>> originalList;
         private List<HashMap<String, String>> filteredList;
 
-        // Constructor
         public myAdapter(Context context, List<HashMap<String, String>> arrayList) {
             this.context = context;
-            this.originalList = new ArrayList<>(arrayList); // Store the original list
-            this.filteredList = new ArrayList<>(arrayList); // Copy the data for filtering
+            this.originalList = new ArrayList<>(arrayList);
+            this.filteredList = new ArrayList<>(arrayList);
         }
         private SparseBooleanArray expandedPositions = new SparseBooleanArray();
         private int expandedPosition = RecyclerView.NO_POSITION;
@@ -186,9 +228,6 @@ public class QnaListFragment extends Fragment {
             holder.answer.setText(answer);
             holder.author.setText(author);
 
-
-// Set the visibility and arrow icon based on the expandedPositions state
-
             boolean isExpanded = expandedPosition == position;
 
             boolean isDarkMode = (getActivity().getResources().getConfiguration().uiMode
@@ -202,52 +241,42 @@ public class QnaListFragment extends Fragment {
                 holder.motherLayout.setBackgroundColor(isExpanded ? Color.parseColor("#D8C2FFC5") : Color.parseColor("#FFFFF0"));
             }
 
-
             holder.arrowImg.setImageResource(isExpanded ? R.drawable.uparrow : R.drawable.downarrow);
 
-            // Handle click listener to expand/collapse the item
             holder.itemClicked.setOnClickListener(v -> {
                 boolean currentlyExpanded = expandedPositions.get(position, false);
                 int previousExpandedPosition = expandedPosition;
 
-                // Set the new expanded position (collapse if clicking the same item)
                 expandedPosition = isExpanded ? RecyclerView.NO_POSITION : position;
 
-                // Notify changes to collapse the previous item and expand the new one
                 notifyItemChanged(previousExpandedPosition);
                 notifyItemChanged(expandedPosition);
             });
 
-            //item er animation control
             holder.itemView.setAnimation(null);
         }
 
         @Override
         public int getItemCount() {
-            return filteredList.size(); // Return size of filtered list
+            return filteredList.size();
         }
 
-        // Filter method for SearchView
         public void filter(String query) {
-            filteredList.clear(); // Clear the filtered list before adding new results
+            filteredList.clear();
 
             if (query.isEmpty()) {
-                // If query is empty, show all items
                 filteredList.addAll(originalList);
             } else {
-                // Loop through the original list and filter based on name or location
                 for (HashMap<String, String> item : originalList) {
                     String question = item.get("question");
 
-                    // Case-insensitive check for name and location
                     if ((question != null && question.toLowerCase().contains(query.toLowerCase()))) {
-                        filteredList.add(item); // Add the item to filteredList if it matches
+                        filteredList.add(item);
                     }
                 }
             }
 
-            notifyDataSetChanged(); // Notify adapter to refresh the RecyclerView with filtered data
+            notifyDataSetChanged();
         }
     }
-
 }
