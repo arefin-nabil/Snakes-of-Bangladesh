@@ -48,7 +48,7 @@ public class WebFragment extends Fragment {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
-                if (url.contains("https://snakesofbd.binarybardbd.com/privacy/")) {
+                if (url.contains("https://sites.google.com/view/sbd-privacy")) {
                     return false;
                 } else {
                     Toast.makeText(view.getContext(), "External links are disabled in this app.", Toast.LENGTH_SHORT).show();
@@ -58,7 +58,7 @@ public class WebFragment extends Fragment {
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                if (url.contains("https://snakesofbd.binarybardbd.com/privacy/")) {
+                if (url.contains("https://sites.google.com/view/sbd-privacy")) {
                     return false;
                 } else {
                     Toast.makeText(view.getContext(), "External links are disabled in this app.", Toast.LENGTH_SHORT).show();
@@ -69,7 +69,7 @@ public class WebFragment extends Fragment {
 
 
 // Load your privacy policy
-        webview.loadUrl("https://snakesofbd.binarybardbd.com/privacy/");
+        webview.loadUrl("https://sites.google.com/view/sbd-privacy");
 
 
         return view;
